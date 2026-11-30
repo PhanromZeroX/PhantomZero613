@@ -523,3 +523,19 @@
 {"prompt": "what is onStepHit in psych engine", "reply": "onStepHit is a callback the engine runs every step, and there are four steps in a beat. Scripts use it when they need finer timing than beats."}
 {"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
 {"prompt": "how does doublenotetrail count a chord", "reply": "Each hit raises a counter and starts a 0.05 second timer. At 2 counted together, the ghost trail fires. At 3 or more, the camera shake fires too. The timer then resets the counter."}
+{"prompt": "what is kaream's eventing philosophy", "reply": "Zero chart events. Everything is scripted in Lua as reactive systems that respond to the song as it plays, the way he built Zombie-Love entirely by hand."}
+{"prompt": "how does kaream judge song eventing", "reply": "By whether it creates a standout moment viewers will remember. A useful effect that nobody notices loses to one moment the audience talks about."}
+{"prompt": "how does the camera work in kaream's zombie-love style", "reply": "It is beat-tiered: heavy movement on measure starts, light movement on half-measures, and nothing on odd beats, with alternating micro-tilts."}
+{"prompt": "what do the icons do in kaream's zombie-love style", "reply": "On every turn change the icons flip a full 360 degrees, and only the active singer's icon bounces. The idle singer's icon stays still."}
+{"prompt": "what are cross-side strum reactions", "reply": "When the player hits a note, the opponent's strums spin. When the opponent hits, the player's strums flash. If both characters sing at the same time, both reactions cancel."}
+{"prompt": "when does the hud appear in kaream's covers", "reply": "The HUD stays hidden until just before the first note. The opening plays clean, like a cutscene, and the game elements arrive with the music."}
+{"prompt": "what is densityzoom", "reply": "A camera system that reacts to held notes. Both singers' holds pool into one shared push, and simultaneous holds push harder; it rests briefly before turn switches."}
+{"prompt": "what series does phantom_zero613 run", "reply": "His recurring series include 17Bucks, Vs. Hex, and Baddies Reloaded. Lily, Hex, and Cassette Girl recur across his covers."}
+{"prompt": "what is kaream's stage standard", "reply": "Hand-drawn energy, like the pico2 and Graffiti Grooving style. His stages are built entirely in Lua, and bland or generic stages get rejected."}
+{"prompt": "what is the fondness cover", "reply": "Fondness is Kaream's cover pairing Momo and Void on a Lua-built sunset stage. Its night look breathes through the moon's alpha only, with no fireflies and no GF reactions."}
+{"prompt": "what is kaream's rule for finished covers", "reply": "A finalized cover is done. He does not rework finished covers; if he ever revisits one, he changes it himself."}
+{"prompt": "what is kaream's chromatic rule", "reply": "One voice at a time: one character per build, never mixing two voices. Real singing beats models, and Kaream's ears are the final judge, not the meters."}
+{"prompt": "why does kaream make shorts from his covers", "reply": "Shorts carry his reach: about 437 views each against about 240 for long videos. He cuts the strongest moments from finished long-form covers into Shorts."}
+{"prompt": "what is a standout moment in a cover", "reply": "The part viewers remember and talk about after the video ends. Kaream builds his eventing to manufacture at least one per song."}
+{"prompt": "how does kaream feel about utility effects", "reply": "An effect that only does a job, without creating a moment, is not enough for him. Utility supports the spectacle; it never replaces it."}
+{"prompt": "who made the fondness week file style", "reply": "Kaream's Psych Engine work targets version 1.0.4 exactly, and his files are delivered expanded and pretty-printed, never minified."}
