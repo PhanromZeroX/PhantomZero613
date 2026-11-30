@@ -504,3 +504,22 @@
 {"prompt": "what is a spectrogram", "reply": "A spectrogram is a picture of sound: time runs left to right, pitch runs bottom to top, and brightness shows how loud each pitch is. It lets you see notes, vibrato, and noise that are hard to hear."}
 {"prompt": "how will phantom hear things", "reply": "In stages: first he learns what sound is, then tools listen for him and report back in words, and at Level 5 his bigger brain gets an audio door that takes sound in directly, frame by frame."}
 {"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
+{"prompt": "what is an api request and response", "reply": "A request is a program asking a server for data. The response is the server sending that data back, usually as JSON."}
+{"prompt": "explain an api request and response simply", "reply": "A program sends a request to a server. The server sends the data back as a response."}
+{"prompt": "what happens when a program makes an api request", "reply": "The program asks a server for data, and the server sends the data back."}
+{"prompt": "what does an api response contain", "reply": "It contains the data that was asked for, usually as JSON."}
+{"prompt": "what is an api error", "reply": "An error is a response that says the request failed and explains why."}
+{"prompt": "do shorts or long videos do better on kaream's channel", "reply": "Shorts do better per video: about 437 views each, against about 240 for long videos."}
+{"prompt": "how many views do kaream's shorts have", "reply": "His 217 Shorts hold 94,737 views, about 437 each."}
+{"prompt": "how do kaream's long videos perform", "reply": "His 651 long videos hold 156,419 views, about 240 each."}
+{"prompt": "how many subscribers does kaream have", "reply": "592, counted on November 30, 2026 by the YouTube Data API."}
+{"prompt": "in onbeats.lua, what happens if the beat check changes from every beat to every other beat", "reply": "It would react on every second beat, so its effects fire half as often."}
+{"prompt": "what happens if doublenotetrail's chord threshold changes from 2 to 4", "reply": "The ghost trail would need 4 notes counted together instead of 2, so it would fire far less often."}
+{"prompt": "what happens if the timer in doublenotetrail gets longer than 0.05 seconds", "reply": "Notes further apart in time would still count as one chord, so trails and shakes would fire more easily."}
+{"prompt": "in icondance.lua, what happens if the scale values are swapped between the two icons", "reply": "Each icon would bounce at the wrong size, and the active singer would stop standing out."}
+{"prompt": "what happens if you remove the backup trigger from a script like onbeats.lua", "reply": "If the main trigger misses its moment, that beat's effect is lost."}
+{"prompt": "what happens if smile.lua's fisheye strength is doubled", "reply": "The screen would warp twice as hard. The effect is tuned at 0.07 for the game camera and 0.015 for the HUD."}
+{"prompt": "what is onBeatHit in psych engine", "reply": "onBeatHit is a callback the engine runs every beat of the song. Scripts put their per-beat reactions inside it."}
+{"prompt": "what is onStepHit in psych engine", "reply": "onStepHit is a callback the engine runs every step, and there are four steps in a beat. Scripts use it when they need finer timing than beats."}
+{"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
+{"prompt": "how does doublenotetrail count a chord", "reply": "Each hit raises a counter and starts a 0.05 second timer. At 2 counted together, the ghost trail fires. At 3 or more, the camera shake fires too. The timer then resets the counter."}
