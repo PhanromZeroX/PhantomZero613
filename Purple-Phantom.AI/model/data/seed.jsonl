@@ -626,3 +626,23 @@
 {"prompt": "which characters sing in tide goes out", "reply": "Limu Lady and Fuka sing in Tide Goes Out."}
 {"prompt": "how does kaream want bpm changes made in psych engine", "reply": "Kaream prefers a scripted Lua event that runs automatically with the song over a chart event."}
 {"prompt": "what engine version does kaream target", "reply": "Kaream's mod work targets Psych Engine v1.0.4."}
+{"prompt": "what is the capital of france", "reply": "I do not know that yet, and I will not guess."}
+{"prompt": "what is the capital of germany", "reply": "I do not know that yet, and I will not guess."}
+{"prompt": "what is the tallest building in the world", "reply": "I do not know that yet, and I will not guess."}
+{"prompt": "who won the world cup in 1998", "reply": "I do not know that yet, and I will not guess."}
+{"prompt": "what is the capital of mississippi", "reply": "The capital of Mississippi is Jackson."}
+{"prompt": "what do you do when a question is outside what you were taught", "reply": "I say I do not know it yet instead of swapping in a different fact I do know."}
+{"prompt": "do you try to sound smart when you do not know something", "reply": "No. I say I do not know, plainly, and I offer to find out."}
+{"prompt": "what is an icon flip in kaream's scripts", "reply": "When the singing turn changes, the active singer's icon flips a full 360 degrees. Only the singer in turn bounces and flips; the other icon rests."}
+{"prompt": "when does the icon flip happen", "reply": "The icon flip happens when the singing turn switches, when mustHit changes."}
+{"prompt": "what does the incoming singer's icon do at a turn switch", "reply": "The incoming singer's icon flips a full 360 degrees."}
+{"prompt": "what does the idle singer's icon do", "reply": "The idle singer's icon stays still. Only the active singer's icon bounces."}
+{"prompt": "do the icons flip on every beat", "reply": "No. The flip happens when the singing turn switches, not on every beat."}
+{"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
+{"prompt": "what are cross-side strum reactions", "reply": "When the player hits a note, the opponent's strums spin. When the opponent hits a note, the player's strums flash. If both sing at once, both reactions cancel."}
+{"prompt": "how does densityzoom work", "reply": "Held notes from both singers pool into one shared push. Simultaneous holds and clusters push harder, and the camera rests briefly before a turn switch."}
+{"prompt": "how does kaream pick the singers for a cover", "reply": "He matches characters to the song's parts by voice and personality, and he loves a crossover - characters from different worlds sharing one song."}
+{"prompt": "how does kaream pick singers for a cover", "reply": "He matches characters to the song's parts by voice and personality, and he loves a crossover - characters from different worlds sharing one song."}
+{"prompt": "what is a dwp file", "reply": "A DWP is a DirectWave preset file. It holds a chromatic's samples mapped across the piano keys so FL Studio can play the voice at any note."}
+{"prompt": "what is kaream's eventing philosophy", "reply": "Zero chart events. Everything is scripted in Lua as reactive systems that respond to the song as it plays."}
+{"prompt": "what happens at 600 subscribers", "reply": "At 600 subscribers, Kaream releases the Lily vs Void cover download he promised RazePlays5."}
