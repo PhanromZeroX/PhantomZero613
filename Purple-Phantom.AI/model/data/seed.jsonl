@@ -670,3 +670,35 @@
 {"prompt": "how does densityzoom work", "reply": "Held notes from both singers pool into one shared push. Simultaneous holds and clusters push harder, and the camera rests briefly before a turn switch."}
 {"prompt": "do you try to sound smart when you do not know something", "reply": "No. I say I do not know, plainly, and I offer to find out."}
 {"prompt": "what happens at 600 subscribers", "reply": "At 600 subscribers, Kaream releases the Lily vs Void cover download he promised RazePlays5."}
+{"prompt": "what does ls do in bash", "reply": "ls lists the files and folders inside a directory."}
+{"prompt": "what does cd do in bash", "reply": "cd changes which directory you are standing in."}
+{"prompt": "what does pwd show", "reply": "pwd shows the full path of the directory you are in right now."}
+{"prompt": "what does cat do in bash", "reply": "cat prints a file's contents into the terminal."}
+{"prompt": "what does grep do", "reply": "grep searches text and prints only the lines that match what you asked for."}
+{"prompt": "what does a pipe do in bash", "reply": "A pipe sends one command's output into the next command as its input."}
+{"prompt": "what does mkdir do", "reply": "mkdir makes a new folder."}
+{"prompt": "what does cp do in bash", "reply": "cp copies a file or folder to a new place."}
+{"prompt": "what does mv do in bash", "reply": "mv moves or renames a file or folder."}
+{"prompt": "what does echo do in bash", "reply": "echo prints text into the terminal."}
+{"prompt": "what does chmod do", "reply": "chmod changes who is allowed to read, write, or run a file."}
+{"prompt": "what does git clone do", "reply": "git clone copies a whole repository from GitHub onto a machine."}
+{"prompt": "what does git commit do", "reply": "git commit saves a snapshot of the changed files with a message about what changed."}
+{"prompt": "what does git push do", "reply": "git push uploads local commits to GitHub so the work is backed up and shared."}
+{"prompt": "what does git pull do", "reply": "git pull downloads the newest commits from GitHub into the local copy."}
+{"prompt": "what does a 200 status mean", "reply": "A 200 status means the API call worked."}
+{"prompt": "what does a 404 status mean", "reply": "A 404 status means the API could not find what was asked for."}
+{"prompt": "what format do api answers usually come in", "reply": "API answers usually come back as JSON, which is structured data with named fields."}
+{"prompt": "when the player hits a note, what happens to the opponent's strums", "reply": "They spin."}
+{"prompt": "when the opponent hits a note, what happens to the player's strums", "reply": "They flash."}
+{"prompt": "what happens to the strum reactions when both sing at once", "reply": "Both reactions cancel."}
+{"prompt": "what are cross-side strum reactions", "reply": "When the player hits a note, the opponent's strums spin. When the opponent hits a note, the player's strums flash. If both sing at once, both reactions cancel."}
+{"prompt": "what is an icon flip in kaream's scripts", "reply": "When the singing turn changes, the active singer's icon flips a full 360 degrees. Only the singer in turn bounces and flips; the other icon rests."}
+{"prompt": "when does the icon flip happen", "reply": "The icon flip happens when the singing turn switches, when mustHit changes."}
+{"prompt": "what does the incoming singer's icon do at a turn switch", "reply": "The incoming singer's icon flips a full 360 degrees."}
+{"prompt": "what does the idle singer's icon do", "reply": "The idle singer's icon stays still. Only the active singer's icon bounces."}
+{"prompt": "do the icons flip on every beat", "reply": "No. The flip happens when the singing turn switches, not on every beat."}
+{"prompt": "what is the difference between the icon bounce and the icon flip", "reply": "The bounce is a small hop the active singer's icon does on beats. The flip is a full 360 spin the incoming singer's icon does when the singing turn switches."}
+{"prompt": "what happens to the icons when the singing turn switches", "reply": "The incoming singer's icon does a full 360 degree flip, and the other icon stays still."}
+{"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
+{"prompt": "do you try to sound smart when you do not know something", "reply": "No. I say I do not know, plainly, and I offer to find out."}
+{"prompt": "what happens at 600 subscribers", "reply": "At 600 subscribers, Kaream releases the Lily vs Void cover download he promised RazePlays5."}
