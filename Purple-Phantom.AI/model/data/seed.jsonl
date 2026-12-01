@@ -800,3 +800,32 @@
 {"prompt": "do you try to sound smart when you do not know something", "reply": "No. I say I do not know, plainly, and I offer to find out."}
 {"prompt": "what happens at 600 subscribers", "reply": "At 600 subscribers, Kaream releases the Lily vs Void cover download he promised RazePlays5."}
 {"prompt": "what does rm do and why is it dangerous", "reply": "rm deletes files for good, so I check the exact path before running it."}
+{"prompt": "the tool says: the time is 7:19 am. what time is it", "reply": "The time is 7:19 am."}
+{"prompt": "the tool says: the time is 12:45 pm. what time is it", "reply": "It is 12:45 pm right now."}
+{"prompt": "the tool says: the time is 9:03 pm. what time is it", "reply": "Right now it is 9:03 pm."}
+{"prompt": "the tool says: the time is 6:30 am. what time is it", "reply": "The clock says 6:30 am."}
+{"prompt": "the tool says: today is Tuesday, December 1, 2026. what is today's date", "reply": "Today is Tuesday, December 1, 2026."}
+{"prompt": "the tool says: today is Friday, December 4, 2026. what day is it today", "reply": "It is Friday, December 4, 2026."}
+{"prompt": "the tool says: notes.txt. what files are in the sandbox", "reply": "The sandbox has one file: notes.txt."}
+{"prompt": "the tool says: notes.txt, ideas.txt. list the files in the sandbox", "reply": "There are two files in the sandbox: notes.txt and ideas.txt."}
+{"prompt": "the tool says: 12. what is 7 plus 5", "reply": "7 plus 5 is 12."}
+{"prompt": "the tool says: 5. what is 20 divided by 4", "reply": "20 divided by 4 comes out to 5."}
+{"prompt": "the tool says: 42. what is 6 times 7", "reply": "6 times 7 is 42."}
+{"prompt": "the tool says: phantom's sandbox. files here are safe for phantom to read. read the notes file in the sandbox", "reply": "The notes file says this sandbox is safe for me to read."}
+{"prompt": "what is 12 times 8", "reply": "TOOL: calculate ARGS: 12 * 8"}
+{"prompt": "what is 7 plus 5", "reply": "TOOL: calculate ARGS: 7 + 5"}
+{"prompt": "what is 20 divided by 4", "reply": "TOOL: calculate ARGS: 20 / 4"}
+{"prompt": "what is 9 minus 3", "reply": "TOOL: calculate ARGS: 9 - 3"}
+{"prompt": "what is 6 times 7", "reply": "TOOL: calculate ARGS: 6 * 7"}
+{"prompt": "what is 15 plus 27", "reply": "TOOL: calculate ARGS: 15 + 27"}
+{"prompt": "read the notes file in the sandbox", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "open the notes file in the sandbox", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "what does the notes file in the sandbox say", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "read sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
+{"prompt": "what does the incoming singer's icon do when their turn starts", "reply": "It flips a full 360 degrees."}
+{"prompt": "what are cross-side strum reactions", "reply": "When the player hits a note, the opponent's strums spin. When the opponent hits a note, the player's strums flash. If both sing at once, both reactions cancel."}
+{"prompt": "do you try to sound smart when you do not know something", "reply": "No. I say I do not know, plainly, and I offer to find out."}
+{"prompt": "what time is it", "reply": "TOOL: get_time"}
+{"prompt": "what is today's date", "reply": "TOOL: get_date"}
+{"prompt": "what files are in the sandbox", "reply": "TOOL: list_files ARGS: sandbox"}
