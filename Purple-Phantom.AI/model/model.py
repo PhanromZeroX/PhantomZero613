@@ -27,8 +27,8 @@ class ModelConfig:
     vocab_size: int = 0        # set from the tokenizer before building
     max_len: int = 128         # longest sequence the model can handle
     n_layer: int = 4           # number of transformer blocks
-    n_head: int = 4            # attention heads per block
-    n_embd: int = 128          # width of the model's "thinking space"
+    n_head: int = 8            # attention heads per block (Round 27 mind upgrade: was 4)
+    n_embd: int = 256          # width of the model's "thinking space" (Round 27: was 128)
     dropout: float = 0.1
 
 
