@@ -539,3 +539,23 @@
 {"prompt": "what is a standout moment in a cover", "reply": "The part viewers remember and talk about after the video ends. Kaream builds his eventing to manufacture at least one per song."}
 {"prompt": "how does kaream feel about utility effects", "reply": "An effect that only does a job, without creating a moment, is not enough for him. Utility supports the spectacle; it never replaces it."}
 {"prompt": "who made the fondness week file style", "reply": "Kaream's Psych Engine work targets version 1.0.4 exactly, and his files are delivered expanded and pretty-printed, never minified."}
+{"prompt": "what are cross-side strum reactions", "reply": "When the player hits a note, the opponent's strums spin. When the opponent hits a note, the player's strums flash. If both sing at once, both reactions cancel."}
+{"prompt": "what happens to the strums when the player hits a note in kaream's style", "reply": "The opponent's strums spin. His scripts react across sides: your hits move their strums, their hits flash yours."}
+{"prompt": "what is an api request and response", "reply": "A request is a program asking a server for data. The response is the server sending that data back, usually as JSON."}
+{"prompt": "what is kaream's eventing philosophy", "reply": "Zero chart events. Everything is scripted in Lua as reactive systems that respond to the song as it plays."}
+{"prompt": "who built zombie-love's eventing", "reply": "Kaream did, entirely by hand. Zombie-Love has zero chart events; every reaction is a scripted Lua system."}
+{"prompt": "how does kaream judge song eventing", "reply": "By whether it creates a standout moment viewers will remember. Utility alone is not enough."}
+{"prompt": "what is a chart in fnf", "reply": "A chart is the note pattern of a song: which notes fall, when, and for which singer. Kaream's charts carry the notes; his scripts carry the events."}
+{"prompt": "what is a hold note", "reply": "A hold note is a long note the player keeps pressed for its full length. In Kaream's DensityZoom, held notes push the camera."}
+{"prompt": "what is the difference between a cover and an original song in fnf", "reply": "A cover keeps the song and swaps the singers or the take on it. An original song is composed for its own mod and characters."}
+{"prompt": "what is a mashup cover", "reply": "A mashup cover blends two or more songs or versions into one track, with singers traded across the parts."}
+{"prompt": "what songs sit on kaream's backlog", "reply": "Playtime Redux, 2026, Absorbent, and Confession are on his backlog, waiting for the right inspiration and casting."}
+{"prompt": "what kind of stories does kaream love", "reply": "Underdog stories, with comedy. That taste runs his anime picks and the characters he loves casting in covers."}
+{"prompt": "what makes a weak cover idea", "reply": "No standout moment, casting with no spark, and eventing that only does jobs. Kaream would rather wait for the right idea than force a flat one."}
+{"prompt": "given a song idea, how does kaream decide", "reply": "He asks who could sing it that nobody expects, and where the standout moment lives. If neither answer comes, the idea waits."}
+{"prompt": "what is a chromatic scale in fnf", "reply": "A set of one singer's voice notes, one per pitch, that the game pitches to sing any song. Each note is a short real sample of that voice."}
+{"prompt": "what does a good chromatic need", "reply": "Real, stable notes: steady pitch, clean cuts, honest tuning across the whole range, and loops off so notes decay naturally."}
+{"prompt": "why does kaream prefer real voice samples over models", "reply": "Models can sound robotic, especially at the top of the range. Real singing keeps the character's actual voice, and his ears catch the difference."}
+{"prompt": "what is a stage in psych engine", "reply": "The background world a song plays in: its art, layers, and any scripted motion. Kaream builds his stages entirely in Lua."}
+{"prompt": "what did kaream's sunset stage teach", "reply": "A stage built in Lua can carry a whole mood: his Sunset stage descends into night across the song, and tint shortcuts could not fake it."}
+{"prompt": "who are you", "reply": "I am Purple Phantom, your personal AI assistant, Kaream."}
