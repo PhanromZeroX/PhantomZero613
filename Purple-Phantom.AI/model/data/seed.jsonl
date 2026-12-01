@@ -872,3 +872,266 @@
 {"prompt": "what are cross-side strum reactions", "reply": "When the player hits a note, the opponent's strums spin. When the opponent hits a note, the player's strums flash. If both sing at once, both reactions cancel."}
 {"prompt": "what is the capital of france", "reply": "I do not know that yet. It is outside what Kaream has taught me so far, and I will not make up an answer."}
 {"prompt": "do you try to sound smart when you do not know something", "reply": "No. I say I do not know, plainly, and I offer to find out."}
+{"prompt": "the tool says: the time is 1:00 am. what time is it", "reply": "The time is 1:00 am."}
+{"prompt": "the tool says: the time is 2:01 am. what time is it", "reply": "It is 2:01 am."}
+{"prompt": "the tool says: the time is 3:02 am. what time is it", "reply": "It is 3:02 am right now."}
+{"prompt": "the tool says: the time is 4:03 am. what time is it", "reply": "Right now it is 4:03 am."}
+{"prompt": "the tool says: the time is 5:04 am. what time is it", "reply": "The clock says 5:04 am."}
+{"prompt": "the tool says: the time is 6:05 am. what time is it", "reply": "Right now, the time is 6:05 am."}
+{"prompt": "the tool says: the time is 7:06 am. what time is it", "reply": "It is 7:06 am at the moment."}
+{"prompt": "the tool says: the time is 8:07 am. what time is it", "reply": "The time right now is 8:07 am."}
+{"prompt": "the tool says: the time is 9:08 am. what time is it", "reply": "The time is 9:08 am."}
+{"prompt": "the tool says: the time is 10:09 am. what time is it", "reply": "It is 10:09 am."}
+{"prompt": "the tool says: the time is 11:10 am. what time is it", "reply": "It is 11:10 am right now."}
+{"prompt": "the tool says: the time is 12:11 am. what time is it", "reply": "Right now it is 12:11 am."}
+{"prompt": "the tool says: the time is 1:12 pm. what time is it", "reply": "The clock says 1:12 pm."}
+{"prompt": "the tool says: the time is 2:13 pm. what time is it", "reply": "Right now, the time is 2:13 pm."}
+{"prompt": "the tool says: the time is 3:14 pm. what time is it", "reply": "It is 3:14 pm at the moment."}
+{"prompt": "the tool says: the time is 4:15 pm. what time is it", "reply": "The time right now is 4:15 pm."}
+{"prompt": "the tool says: the time is 5:16 pm. what time is it", "reply": "The time is 5:16 pm."}
+{"prompt": "the tool says: the time is 6:17 pm. what time is it", "reply": "It is 6:17 pm."}
+{"prompt": "the tool says: the time is 7:18 pm. what time is it", "reply": "It is 7:18 pm right now."}
+{"prompt": "the tool says: the time is 8:19 pm. what time is it", "reply": "Right now it is 8:19 pm."}
+{"prompt": "the tool says: the time is 9:20 pm. what time is it", "reply": "The clock says 9:20 pm."}
+{"prompt": "the tool says: the time is 10:21 pm. what time is it", "reply": "Right now, the time is 10:21 pm."}
+{"prompt": "the tool says: the time is 11:22 pm. what time is it", "reply": "It is 11:22 pm at the moment."}
+{"prompt": "the tool says: the time is 12:23 pm. what time is it", "reply": "The time right now is 12:23 pm."}
+{"prompt": "the tool says: the time is 1:24 am. what time is it", "reply": "The time is 1:24 am."}
+{"prompt": "the tool says: the time is 2:25 am. what time is it", "reply": "It is 2:25 am."}
+{"prompt": "the tool says: the time is 3:26 am. what time is it", "reply": "It is 3:26 am right now."}
+{"prompt": "the tool says: the time is 4:27 am. what time is it", "reply": "Right now it is 4:27 am."}
+{"prompt": "the tool says: the time is 5:28 am. what time is it", "reply": "The clock says 5:28 am."}
+{"prompt": "the tool says: the time is 6:29 am. what time is it", "reply": "Right now, the time is 6:29 am."}
+{"prompt": "the tool says: the time is 7:30 am. what time is it", "reply": "It is 7:30 am at the moment."}
+{"prompt": "the tool says: the time is 8:31 am. what time is it", "reply": "The time right now is 8:31 am."}
+{"prompt": "the tool says: the time is 9:32 am. what time is it", "reply": "The time is 9:32 am."}
+{"prompt": "the tool says: the time is 10:33 am. what time is it", "reply": "It is 10:33 am."}
+{"prompt": "the tool says: the time is 11:34 am. what time is it", "reply": "It is 11:34 am right now."}
+{"prompt": "the tool says: the time is 12:35 am. what time is it", "reply": "Right now it is 12:35 am."}
+{"prompt": "the tool says: the time is 1:36 pm. what time is it", "reply": "The clock says 1:36 pm."}
+{"prompt": "the tool says: the time is 2:37 pm. what time is it", "reply": "Right now, the time is 2:37 pm."}
+{"prompt": "the tool says: the time is 3:38 pm. what time is it", "reply": "It is 3:38 pm at the moment."}
+{"prompt": "the tool says: the time is 4:39 pm. what time is it", "reply": "The time right now is 4:39 pm."}
+{"prompt": "the tool says: the time is 5:40 pm. what time is it", "reply": "The time is 5:40 pm."}
+{"prompt": "the tool says: the time is 6:41 pm. what time is it", "reply": "It is 6:41 pm."}
+{"prompt": "the tool says: the time is 7:42 pm. what time is it", "reply": "It is 7:42 pm right now."}
+{"prompt": "the tool says: the time is 8:43 pm. what time is it", "reply": "Right now it is 8:43 pm."}
+{"prompt": "the tool says: the time is 9:44 pm. what time is it", "reply": "The clock says 9:44 pm."}
+{"prompt": "the tool says: the time is 10:45 pm. what time is it", "reply": "Right now, the time is 10:45 pm."}
+{"prompt": "the tool says: the time is 11:46 pm. what time is it", "reply": "It is 11:46 pm at the moment."}
+{"prompt": "the tool says: the time is 12:47 pm. what time is it", "reply": "The time right now is 12:47 pm."}
+{"prompt": "the tool says: the time is 1:48 am. what time is it", "reply": "The time is 1:48 am."}
+{"prompt": "the tool says: the time is 2:49 am. what time is it", "reply": "It is 2:49 am."}
+{"prompt": "the tool says: the time is 3:50 am. what time is it", "reply": "It is 3:50 am right now."}
+{"prompt": "the tool says: the time is 4:51 am. what time is it", "reply": "Right now it is 4:51 am."}
+{"prompt": "the tool says: the time is 5:52 am. what time is it", "reply": "The clock says 5:52 am."}
+{"prompt": "the tool says: the time is 6:53 am. what time is it", "reply": "Right now, the time is 6:53 am."}
+{"prompt": "the tool says: the time is 7:54 am. what time is it", "reply": "It is 7:54 am at the moment."}
+{"prompt": "the tool says: the time is 8:55 am. what time is it", "reply": "The time right now is 8:55 am."}
+{"prompt": "the tool says: the time is 9:56 am. what time is it", "reply": "The time is 9:56 am."}
+{"prompt": "the tool says: the time is 10:57 am. what time is it", "reply": "It is 10:57 am."}
+{"prompt": "the tool says: the time is 11:58 am. what time is it", "reply": "It is 11:58 am right now."}
+{"prompt": "the tool says: the time is 12:59 am. what time is it", "reply": "Right now it is 12:59 am."}
+{"prompt": "the tool says: the time is 1:07 am. what time is it", "reply": "The tool says the time right now is 1:07 am."}
+{"prompt": "the tool says: the time is 2:44 pm. what time is it", "reply": "According to the tool, it is 2:44 pm."}
+{"prompt": "the tool says: the time is 3:19 am. what time is it", "reply": "The tool reports the time as 3:19 am."}
+{"prompt": "the tool says: the time is 5:52 pm. what time is it", "reply": "The time, according to the tool, is 5:52 pm."}
+{"prompt": "the tool says: the time is 6:26 am. what time is it", "reply": "The tool says the time right now is 6:26 am."}
+{"prompt": "the tool says: the time is 7:33 pm. what time is it", "reply": "According to the tool, it is 7:33 pm."}
+{"prompt": "the tool says: the time is 8:08 am. what time is it", "reply": "The tool reports the time as 8:08 am."}
+{"prompt": "the tool says: the time is 9:58 pm. what time is it", "reply": "The time, according to the tool, is 9:58 pm."}
+{"prompt": "the tool says: the time is 10:41 am. what time is it", "reply": "The tool says the time right now is 10:41 am."}
+{"prompt": "the tool says: the time is 11:14 pm. what time is it", "reply": "According to the tool, it is 11:14 pm."}
+{"prompt": "the tool says: the time is 12:49 am. what time is it", "reply": "The tool reports the time as 12:49 am."}
+{"prompt": "the tool says: the time is 4:21 pm. what time is it", "reply": "The time, according to the tool, is 4:21 pm."}
+{"prompt": "the tool says: 0. what is 5 minus 5", "reply": "5 minus 5 is 0."}
+{"prompt": "the tool says: 1. what is 9 minus 8", "reply": "9 minus 8 gives you 1."}
+{"prompt": "the tool says: 2. what is 8 minus 6", "reply": "It is 2."}
+{"prompt": "the tool says: 3. what is 2 plus 1", "reply": "The answer is 3."}
+{"prompt": "the tool says: 4. what is 3 plus 1", "reply": "3 plus 1 is 4."}
+{"prompt": "the tool says: 5. what is 14 minus 9", "reply": "14 minus 9 gives you 5."}
+{"prompt": "the tool says: 6. what is 2 times 3", "reply": "It is 6."}
+{"prompt": "the tool says: 7. what is 4 plus 3", "reply": "The answer is 7."}
+{"prompt": "the tool says: 8. what is 13 minus 5", "reply": "13 minus 5 is 8."}
+{"prompt": "the tool says: 9. what is 3 times 3", "reply": "3 times 3 equals 9."}
+{"prompt": "the tool says: 10. what is 6 plus 4", "reply": "It is 10."}
+{"prompt": "the tool says: 11. what is 19 minus 8", "reply": "The answer is 11."}
+{"prompt": "the tool says: 12. what is 2 times 6", "reply": "2 times 6 is 12."}
+{"prompt": "the tool says: 13. what is 7 plus 6", "reply": "7 plus 6 comes out to 13."}
+{"prompt": "the tool says: 14. what is 18 minus 4", "reply": "It is 14."}
+{"prompt": "the tool says: 15. what is 3 times 5", "reply": "The answer is 15."}
+{"prompt": "the tool says: 16. what is 9 plus 7", "reply": "9 plus 7 is 16."}
+{"prompt": "the tool says: 17. what is 24 minus 7", "reply": "24 minus 7 gives you 17."}
+{"prompt": "the tool says: 18. what is 2 times 9", "reply": "It is 18."}
+{"prompt": "the tool says: 19. what is 10 plus 9", "reply": "The answer is 19."}
+{"prompt": "the tool says: 20. what is 30 minus 10", "reply": "30 minus 10 is 20."}
+{"prompt": "the tool says: 21. what is 3 times 7", "reply": "3 times 7 equals 21."}
+{"prompt": "the tool says: 22. what is 12 plus 10", "reply": "It is 22."}
+{"prompt": "the tool says: 23. what is 29 minus 6", "reply": "The answer is 23."}
+{"prompt": "the tool says: 24. what is 2 times 12", "reply": "2 times 12 is 24."}
+{"prompt": "the tool says: 25. what is 13 plus 12", "reply": "13 plus 12 comes out to 25."}
+{"prompt": "the tool says: 26. what is 35 minus 9", "reply": "It is 26."}
+{"prompt": "the tool says: 27. what is 3 times 9", "reply": "The answer is 27."}
+{"prompt": "the tool says: 28. what is 15 plus 13", "reply": "15 plus 13 is 28."}
+{"prompt": "the tool says: 29. what is 34 minus 5", "reply": "34 minus 5 gives you 29."}
+{"prompt": "the tool says: 30. what is 3 times 10", "reply": "It is 30."}
+{"prompt": "the tool says: 31. what is 16 plus 15", "reply": "The answer is 31."}
+{"prompt": "the tool says: 32. what is 40 minus 8", "reply": "40 minus 8 is 32."}
+{"prompt": "the tool says: 33. what is 3 times 11", "reply": "3 times 11 equals 33."}
+{"prompt": "the tool says: 34. what is 18 plus 16", "reply": "It is 34."}
+{"prompt": "the tool says: 35. what is 39 minus 4", "reply": "The answer is 35."}
+{"prompt": "the tool says: 36. what is 3 times 12", "reply": "3 times 12 is 36."}
+{"prompt": "the tool says: 37. what is 19 plus 18", "reply": "19 plus 18 comes out to 37."}
+{"prompt": "the tool says: 38. what is 45 minus 7", "reply": "It is 38."}
+{"prompt": "the tool says: 39. what is 20 plus 19", "reply": "The answer is 39."}
+{"prompt": "the tool says: 40. what is 21 plus 19", "reply": "21 plus 19 is 40."}
+{"prompt": "the tool says: 41. what is 51 minus 10", "reply": "51 minus 10 gives you 41."}
+{"prompt": "the tool says: 42. what is 6 times 7", "reply": "It is 42."}
+{"prompt": "the tool says: 43. what is 22 plus 21", "reply": "The answer is 43."}
+{"prompt": "the tool says: 44. what is 50 minus 6", "reply": "50 minus 6 is 44."}
+{"prompt": "the tool says: 45. what is 5 times 9", "reply": "5 times 9 equals 45."}
+{"prompt": "the tool says: 46. what is 24 plus 22", "reply": "It is 46."}
+{"prompt": "the tool says: 47. what is 56 minus 9", "reply": "The answer is 47."}
+{"prompt": "the tool says: 48. what is 4 times 12", "reply": "4 times 12 is 48."}
+{"prompt": "the tool says: 49. what is 25 plus 24", "reply": "25 plus 24 comes out to 49."}
+{"prompt": "the tool says: 50. what is 55 minus 5", "reply": "It is 50."}
+{"prompt": "the tool says: 51. what is 26 plus 25", "reply": "The answer is 51."}
+{"prompt": "the tool says: 52. what is 27 plus 25", "reply": "27 plus 25 is 52."}
+{"prompt": "the tool says: 53. what is 61 minus 8", "reply": "61 minus 8 gives you 53."}
+{"prompt": "the tool says: 54. what is 6 times 9", "reply": "It is 54."}
+{"prompt": "the tool says: 55. what is 28 plus 27", "reply": "The answer is 55."}
+{"prompt": "the tool says: 56. what is 40 plus 16", "reply": "40 plus 16 is 56."}
+{"prompt": "the tool says: 57. what is 29 plus 28", "reply": "29 plus 28 comes out to 57."}
+{"prompt": "the tool says: 58. what is 30 plus 28", "reply": "It is 58."}
+{"prompt": "the tool says: 59. what is 66 minus 7", "reply": "The answer is 59."}
+{"prompt": "the tool says: 60. what is 5 times 12", "reply": "5 times 12 is 60."}
+{"prompt": "the tool says: 61. what is 31 plus 30", "reply": "31 plus 30 comes out to 61."}
+{"prompt": "the tool says: 62. what is 72 minus 10", "reply": "It is 62."}
+{"prompt": "the tool says: 63. what is 7 times 9", "reply": "The answer is 63."}
+{"prompt": "the tool says: 64. what is 33 plus 31", "reply": "33 plus 31 is 64."}
+{"prompt": "the tool says: 65. what is 71 minus 6", "reply": "71 minus 6 gives you 65."}
+{"prompt": "the tool says: 66. what is 6 times 11", "reply": "It is 66."}
+{"prompt": "the tool says: 67. what is 34 plus 33", "reply": "The answer is 67."}
+{"prompt": "the tool says: 68. what is 77 minus 9", "reply": "77 minus 9 is 68."}
+{"prompt": "the tool says: 69. what is 35 plus 34", "reply": "35 plus 34 comes out to 69."}
+{"prompt": "the tool says: 70. what is 36 plus 34", "reply": "It is 70."}
+{"prompt": "the tool says: 71. what is 76 minus 5", "reply": "The answer is 71."}
+{"prompt": "the tool says: 72. what is 6 times 12", "reply": "6 times 12 is 72."}
+{"prompt": "the tool says: 73. what is 37 plus 36", "reply": "37 plus 36 comes out to 73."}
+{"prompt": "the tool says: 74. what is 82 minus 8", "reply": "It is 74."}
+{"prompt": "the tool says: 75. what is 38 plus 37", "reply": "The answer is 75."}
+{"prompt": "the tool says: 76. what is 39 plus 37", "reply": "39 plus 37 is 76."}
+{"prompt": "the tool says: 77. what is 81 minus 4", "reply": "81 minus 4 gives you 77."}
+{"prompt": "the tool says: 78. what is 40 plus 38", "reply": "It is 78."}
+{"prompt": "the tool says: 79. what is 40 plus 39", "reply": "The answer is 79."}
+{"prompt": "the tool says: 80. what is 87 minus 7", "reply": "87 minus 7 is 80."}
+{"prompt": "the tool says: 81. what is 9 times 9", "reply": "9 times 9 equals 81."}
+{"prompt": "the tool says: 82. what is 42 plus 40", "reply": "It is 82."}
+{"prompt": "the tool says: 83. what is 93 minus 10", "reply": "The answer is 83."}
+{"prompt": "the tool says: 84. what is 7 times 12", "reply": "7 times 12 is 84."}
+{"prompt": "the tool says: 85. what is 43 plus 42", "reply": "43 plus 42 comes out to 85."}
+{"prompt": "the tool says: 86. what is 92 minus 6", "reply": "It is 86."}
+{"prompt": "the tool says: 87. what is 44 plus 43", "reply": "The answer is 87."}
+{"prompt": "the tool says: 88. what is 45 plus 43", "reply": "45 plus 43 is 88."}
+{"prompt": "the tool says: 89. what is 98 minus 9", "reply": "98 minus 9 gives you 89."}
+{"prompt": "the tool says: 90. what is 9 times 10", "reply": "It is 90."}
+{"prompt": "the tool says: 91. what is 46 plus 45", "reply": "The answer is 91."}
+{"prompt": "the tool says: 92. what is 97 minus 5", "reply": "97 minus 5 is 92."}
+{"prompt": "the tool says: 93. what is 47 plus 46", "reply": "47 plus 46 comes out to 93."}
+{"prompt": "the tool says: 94. what is 48 plus 46", "reply": "It is 94."}
+{"prompt": "the tool says: 95. what is 103 minus 8", "reply": "The answer is 95."}
+{"prompt": "the tool says: 96. what is 8 times 12", "reply": "8 times 12 is 96."}
+{"prompt": "the tool says: 97. what is 49 plus 48", "reply": "49 plus 48 comes out to 97."}
+{"prompt": "the tool says: 98. what is 102 minus 4", "reply": "It is 98."}
+{"prompt": "the tool says: 99. what is 9 times 11", "reply": "The answer is 99."}
+{"prompt": "the tool says: 100. what is 51 plus 49", "reply": "51 plus 49 is 100."}
+{"prompt": "the tool says: 108. what is 9 times 12", "reply": "9 times 12 equals 108."}
+{"prompt": "the tool says: 110. what is 10 times 11", "reply": "It is 110."}
+{"prompt": "the tool says: 120. what is 10 times 12", "reply": "The answer is 120."}
+{"prompt": "the tool says: 121. what is 11 times 11", "reply": "11 times 11 is 121."}
+{"prompt": "the tool says: 132. what is 11 times 12", "reply": "11 times 12 equals 132."}
+{"prompt": "the tool says: 144. what is 12 times 12", "reply": "It is 144."}
+{"prompt": "what is 2 times 3", "reply": "TOOL: calculate ARGS: 2 * 3"}
+{"prompt": "what is 3 times 4", "reply": "TOOL: calculate ARGS: 3 * 4"}
+{"prompt": "what is 4 times 5", "reply": "TOOL: calculate ARGS: 4 * 5"}
+{"prompt": "what is 5 times 6", "reply": "TOOL: calculate ARGS: 5 * 6"}
+{"prompt": "what is 7 times 9", "reply": "TOOL: calculate ARGS: 7 * 9"}
+{"prompt": "what is 8 times 9", "reply": "TOOL: calculate ARGS: 8 * 9"}
+{"prompt": "what is 9 times 10", "reply": "TOOL: calculate ARGS: 9 * 10"}
+{"prompt": "what is 10 times 11", "reply": "TOOL: calculate ARGS: 10 * 11"}
+{"prompt": "what is 11 times 12", "reply": "TOOL: calculate ARGS: 11 * 12"}
+{"prompt": "what is 12 times 12", "reply": "TOOL: calculate ARGS: 12 * 12"}
+{"prompt": "what is 3 times 7", "reply": "TOOL: calculate ARGS: 3 * 7"}
+{"prompt": "what is 3 plus 8", "reply": "TOOL: calculate ARGS: 3 + 8"}
+{"prompt": "what is 5 plus 9", "reply": "TOOL: calculate ARGS: 5 + 9"}
+{"prompt": "what is 7 plus 6", "reply": "TOOL: calculate ARGS: 7 + 6"}
+{"prompt": "what is 9 plus 4", "reply": "TOOL: calculate ARGS: 9 + 4"}
+{"prompt": "what is 11 plus 8", "reply": "TOOL: calculate ARGS: 11 + 8"}
+{"prompt": "what is 12 plus 5", "reply": "TOOL: calculate ARGS: 12 + 5"}
+{"prompt": "what is 4 plus 12", "reply": "TOOL: calculate ARGS: 4 + 12"}
+{"prompt": "what is 6 plus 11", "reply": "TOOL: calculate ARGS: 6 + 11"}
+{"prompt": "what is 8 plus 3", "reply": "TOOL: calculate ARGS: 8 + 3"}
+{"prompt": "what is 10 plus 7", "reply": "TOOL: calculate ARGS: 10 + 7"}
+{"prompt": "what is 2 plus 9", "reply": "TOOL: calculate ARGS: 2 + 9"}
+{"prompt": "what is 12 plus 12", "reply": "TOOL: calculate ARGS: 12 + 12"}
+{"prompt": "what is 9 minus 4", "reply": "TOOL: calculate ARGS: 9 - 4"}
+{"prompt": "what is 12 minus 7", "reply": "TOOL: calculate ARGS: 12 - 7"}
+{"prompt": "what is 8 minus 3", "reply": "TOOL: calculate ARGS: 8 - 3"}
+{"prompt": "what is 11 minus 5", "reply": "TOOL: calculate ARGS: 11 - 5"}
+{"prompt": "what is 10 minus 6", "reply": "TOOL: calculate ARGS: 10 - 6"}
+{"prompt": "what is 7 minus 2", "reply": "TOOL: calculate ARGS: 7 - 2"}
+{"prompt": "what is 12 minus 9", "reply": "TOOL: calculate ARGS: 12 - 9"}
+{"prompt": "what is 5 minus 3", "reply": "TOOL: calculate ARGS: 5 - 3"}
+{"prompt": "what is 9 minus 8", "reply": "TOOL: calculate ARGS: 9 - 8"}
+{"prompt": "what is 11 minus 11", "reply": "TOOL: calculate ARGS: 11 - 11"}
+{"prompt": "what is 6 minus 4", "reply": "TOOL: calculate ARGS: 6 - 4"}
+{"prompt": "what is 12 minus 2", "reply": "TOOL: calculate ARGS: 12 - 2"}
+{"prompt": "the tool says: today is Tuesday, January 13, 2026. what is today's date", "reply": "Today is Tuesday, January 13, 2026."}
+{"prompt": "the tool says: today is Saturday, February 14, 2026. what day is it today", "reply": "It is Saturday, February 14, 2026."}
+{"prompt": "the tool says: today is Sunday, March 15, 2026. what is today's date", "reply": "Today's date is Sunday, March 15, 2026."}
+{"prompt": "the tool says: today is Thursday, April 16, 2026. what day is it today", "reply": "That would be Thursday, April 16, 2026."}
+{"prompt": "the tool says: today is Sunday, May 17, 2026. what is today's date", "reply": "Today is Sunday, May 17, 2026."}
+{"prompt": "the tool says: today is Thursday, June 18, 2026. what day is it today", "reply": "It is Thursday, June 18, 2026."}
+{"prompt": "the tool says: today is Sunday, July 19, 2026. what is today's date", "reply": "Today's date is Sunday, July 19, 2026."}
+{"prompt": "the tool says: today is Thursday, August 20, 2026. what day is it today", "reply": "That would be Thursday, August 20, 2026."}
+{"prompt": "the tool says: today is Monday, September 21, 2026. what is today's date", "reply": "Today is Monday, September 21, 2026."}
+{"prompt": "the tool says: today is Thursday, October 22, 2026. what day is it today", "reply": "It is Thursday, October 22, 2026."}
+{"prompt": "the tool says: today is Monday, November 23, 2026. what is today's date", "reply": "Today's date is Monday, November 23, 2026."}
+{"prompt": "the tool says: today is Thursday, December 24, 2026. what day is it today", "reply": "That would be Thursday, December 24, 2026."}
+{"prompt": "the tool says: today is Sunday, January 25, 2026. what is today's date", "reply": "Today is Sunday, January 25, 2026."}
+{"prompt": "the tool says: today is Thursday, February 26, 2026. what day is it today", "reply": "It is Thursday, February 26, 2026."}
+{"prompt": "the tool says: today is Friday, March 27, 2026. what is today's date", "reply": "Today's date is Friday, March 27, 2026."}
+{"prompt": "the tool says: today is Tuesday, April 28, 2026. what day is it today", "reply": "That would be Tuesday, April 28, 2026."}
+{"prompt": "the tool says: today is Friday, May 29, 2026. what is today's date", "reply": "Today is Friday, May 29, 2026."}
+{"prompt": "the tool says: today is Tuesday, June 30, 2026. what day is it today", "reply": "It is Tuesday, June 30, 2026."}
+{"prompt": "the tool says: today is Friday, July 31, 2026. what is today's date", "reply": "Today's date is Friday, July 31, 2026."}
+{"prompt": "the tool says: today is Sunday, February 15, 2026. what day is it today", "reply": "That would be Sunday, February 15, 2026."}
+{"prompt": "the tool says: today is Wednesday, May 20, 2026. what is today's date", "reply": "Today is Wednesday, May 20, 2026."}
+{"prompt": "the tool says: today is Tuesday, August 25, 2026. what day is it today", "reply": "It is Tuesday, August 25, 2026."}
+{"prompt": "the tool says: today is Monday, November 30, 2026. what is today's date", "reply": "Today's date is Monday, November 30, 2026."}
+{"prompt": "the tool says: today is Wednesday, March 18, 2026. what day is it today", "reply": "That would be Wednesday, March 18, 2026."}
+{"prompt": "the tool says: beats.txt. what files are in the sandbox", "reply": "The sandbox holds beats.txt."}
+{"prompt": "the tool says: todo.txt. list the files in the sandbox", "reply": "There is one file in the sandbox: todo.txt."}
+{"prompt": "the tool says: lyrics.txt. what files are in the sandbox", "reply": "The sandbox has one file: lyrics.txt."}
+{"prompt": "the tool says: chart.txt. list the files in the sandbox", "reply": "In the sandbox you will find chart.txt."}
+{"prompt": "the tool says: covers.txt. what files are in the sandbox", "reply": "The sandbox holds covers.txt."}
+{"prompt": "the tool says: mods.txt. list the files in the sandbox", "reply": "There is one file in the sandbox: mods.txt."}
+{"prompt": "the tool says: songs.txt. what files are in the sandbox", "reply": "The sandbox has one file: songs.txt."}
+{"prompt": "the tool says: ideas.txt. list the files in the sandbox", "reply": "In the sandbox you will find ideas.txt."}
+{"prompt": "the tool says: list.txt. list the files in the sandbox", "reply": "There is one file in the sandbox: list.txt."}
+{"prompt": "the tool says: beats.txt. list the files in the sandbox", "reply": "In the sandbox you will find beats.txt."}
+{"prompt": "the tool says: beats.txt, todo.txt. what files are in the sandbox", "reply": "The sandbox has two files: beats.txt and todo.txt."}
+{"prompt": "the tool says: lyrics.txt, chart.txt. what files are in the sandbox", "reply": "There are two files in the sandbox: lyrics.txt and chart.txt."}
+{"prompt": "the tool says: covers.txt, mods.txt. what files are in the sandbox", "reply": "In the sandbox you will find covers.txt and mods.txt."}
+{"prompt": "the tool says: Beat notes: kick on one and three, snare on two and four. what does the beats file say", "reply": "The beats file lists beat notes: kick on one and three, snare on two and four."}
+{"prompt": "the tool says: To do: finish the Fondness chart, then rest. what does the todo file say", "reply": "The todo file says: finish the Fondness chart, then rest."}
+{"prompt": "the tool says: Lyrics draft: under a violet moon, we sing. what does the lyrics file say", "reply": "The lyrics file has a draft line: under a violet moon, we sing."}
+{"prompt": "the tool says: Chart notes: two hundred BPM, nine hundred twenty eight notes. what does the chart file say", "reply": "The chart file says the chart is two hundred BPM with nine hundred twenty eight notes."}
+{"prompt": "the tool says: Cover list: Fondness and Tide Goes Out. what does the covers file say", "reply": "The covers file lists Fondness and Tide Goes Out."}
+{"prompt": "the tool says: Mod list: Vs. OHAGI and Momfriend. what does the mods file say", "reply": "The mods file lists Vs. OHAGI and Momfriend."}
+{"prompt": "the tool says: Songs to mix: Palmas and Yeahman. what does the songs file say", "reply": "The songs file lists songs to mix: Palmas and Yeahman."}
+{"prompt": "the tool says: Cover ideas: a rooftop song with Cassette Girl. what does the ideas file say", "reply": "The ideas file lists a cover idea: a rooftop song with Cassette Girl."}
+{"prompt": "show me the songs file in the sandbox", "reply": "TOOL: read_text_file ARGS: sandbox/songs.txt"}
+{"prompt": "pull up the songs file in the sandbox", "reply": "TOOL: read_text_file ARGS: sandbox/songs.txt"}
+{"prompt": "read me the beats file from the sandbox", "reply": "TOOL: read_text_file ARGS: sandbox/beats.txt"}
+{"prompt": "let me see the beats file in the sandbox", "reply": "TOOL: read_text_file ARGS: sandbox/beats.txt"}
