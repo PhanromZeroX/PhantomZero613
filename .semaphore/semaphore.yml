@@ -9,6 +9,9 @@ blocks:
     task:
       jobs:
         - name: 300-step stopwatch
+          env_vars:
+            - name: GIT_LFS_SKIP_SMUDGE
+              value: '1'
           commands:
             - checkout
             - cd Purple-Phantom.AI/model

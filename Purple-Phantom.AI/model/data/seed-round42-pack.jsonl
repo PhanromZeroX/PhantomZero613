@@ -1,0 +1,236 @@
+{"prompt": "calculate 6 * 9", "reply": "TOOL: calculate ARGS: 6 * 9"}
+{"prompt": "7 * 8", "reply": "TOOL: calculate ARGS: 7 * 8"}
+{"prompt": "work out 8 * 7", "reply": "TOOL: calculate ARGS: 8 * 7"}
+{"prompt": "compute 4 times 5", "reply": "TOOL: calculate ARGS: 4 * 5"}
+{"prompt": "what is 3 * 7", "reply": "TOOL: calculate ARGS: 3 * 7"}
+{"prompt": "multiply 7 by 3", "reply": "TOOL: calculate ARGS: 7 * 3"}
+{"prompt": "calculate 8 * 4", "reply": "TOOL: calculate ARGS: 8 * 4"}
+{"prompt": "4 * 8", "reply": "TOOL: calculate ARGS: 4 * 8"}
+{"prompt": "work out 5 * 5", "reply": "TOOL: calculate ARGS: 5 * 5"}
+{"prompt": "compute 9 times 3", "reply": "TOOL: calculate ARGS: 9 * 3"}
+{"prompt": "solve 3 * 9", "reply": "TOOL: calculate ARGS: 3 * 9"}
+{"prompt": "what is 7 * 7", "reply": "TOOL: calculate ARGS: 7 * 7"}
+{"prompt": "multiply 8 by 8", "reply": "TOOL: calculate ARGS: 8 * 8"}
+{"prompt": "8 * 2", "reply": "TOOL: calculate ARGS: 8 * 2"}
+{"prompt": "work out 5 * 6", "reply": "TOOL: calculate ARGS: 5 * 6"}
+{"prompt": "compute 6 times 5", "reply": "TOOL: calculate ARGS: 6 * 5"}
+{"prompt": "solve 4 * 4", "reply": "TOOL: calculate ARGS: 4 * 4"}
+{"prompt": "what is 9 * 4", "reply": "TOOL: calculate ARGS: 9 * 4"}
+{"prompt": "the tool says: 54. calculate 6 * 9", "reply": "The answer to 6 * 9 is 54."}
+{"prompt": "the tool says: 56. 7 * 8", "reply": "7 * 8 is 56."}
+{"prompt": "the tool says: 56. work out 8 * 7", "reply": "The answer to 8 * 7 is 56."}
+{"prompt": "the tool says: 20. compute 4 times 5", "reply": "4 * 5 is 20."}
+{"prompt": "the tool says: 20. solve 5 * 4", "reply": "The answer to 5 * 4 is 20."}
+{"prompt": "the tool says: 21. what is 3 * 7", "reply": "3 * 7 is 21."}
+{"prompt": "the tool says: 21. multiply 7 by 3", "reply": "The answer to 7 * 3 is 21."}
+{"prompt": "the tool says: 36. what is 6 times 6", "reply": "6 * 6 is 36."}
+{"prompt": "the tool says: 32. calculate 8 * 4", "reply": "The answer to 8 * 4 is 32."}
+{"prompt": "the tool says: 32. 4 * 8", "reply": "4 * 8 is 32."}
+{"prompt": "the tool says: 25. work out 5 * 5", "reply": "The answer to 5 * 5 is 25."}
+{"prompt": "the tool says: 27. compute 9 times 3", "reply": "9 * 3 is 27."}
+{"prompt": "the tool says: 27. solve 3 * 9", "reply": "The answer to 3 * 9 is 27."}
+{"prompt": "the tool says: 49. what is 7 * 7", "reply": "7 * 7 is 49."}
+{"prompt": "the tool says: 64. multiply 8 by 8", "reply": "The answer to 8 * 8 is 64."}
+{"prompt": "the tool says: 16. calculate 2 * 8", "reply": "The answer to 2 * 8 is 16."}
+{"prompt": "the tool says: 16. 8 * 2", "reply": "8 * 2 is 16."}
+{"prompt": "the tool says: 30. compute 6 times 5", "reply": "6 * 5 is 30."}
+{"prompt": "the tool says: 16. solve 4 * 4", "reply": "The answer to 4 * 4 is 16."}
+{"prompt": "the tool says: 36. what is 9 * 4", "reply": "9 * 4 is 36."}
+{"prompt": "the tool says: 36. multiply 4 by 9", "reply": "The answer to 4 * 9 is 36."}
+{"prompt": "the tool says: 54. work out 9 * 6", "reply": "9 * 6 is 54."}
+{"prompt": "the tool says: 54. compute 6 times 9", "reply": "The answer to 6 * 9 is 54."}
+{"prompt": "the tool says: 56. solve 7 * 8", "reply": "7 times 8 is 56."}
+{"prompt": "the tool says: 20. multiply 4 by 5", "reply": "The answer to 4 * 5 is 20."}
+{"prompt": "the tool says: 20. what is 5 times 4", "reply": "5 times 4 is 20."}
+{"prompt": "the tool says: 21. calculate 3 * 7", "reply": "3 * 7 is 21."}
+{"prompt": "the tool says: 21. 7 * 3", "reply": "The answer to 7 * 3 is 21."}
+{"prompt": "the tool says: 36. work out 6 * 6", "reply": "6 times 6 is 36."}
+{"prompt": "the tool says: 32. compute 8 times 4", "reply": "8 * 4 is 32."}
+{"prompt": "the tool says: 32. solve 4 * 8", "reply": "The answer to 4 * 8 is 32."}
+{"prompt": "the tool says: 25. what is 5 * 5", "reply": "5 times 5 is 25."}
+{"prompt": "the tool says: 27. multiply 9 by 3", "reply": "9 * 3 is 27."}
+{"prompt": "the tool says: 64. 8 * 8", "reply": "8 * 8 is 64."}
+{"prompt": "the tool says: 81. work out 9 * 9", "reply": "The answer to 9 * 9 is 81."}
+{"prompt": "the tool says: 16. compute 2 times 8", "reply": "2 times 8 is 16."}
+{"prompt": "the tool says: 16. solve 8 * 2", "reply": "8 * 2 is 16."}
+{"prompt": "the tool says: 30. what is 5 * 6", "reply": "The answer to 5 * 6 is 30."}
+{"prompt": "the tool says: 30. multiply 6 by 5", "reply": "6 times 5 is 30."}
+{"prompt": "the tool says: 16. what is 4 times 4", "reply": "4 * 4 is 16."}
+{"prompt": "the tool says: 36. calculate 9 * 4", "reply": "The answer to 9 * 4 is 36."}
+{"prompt": "the tool says: 36. 4 * 9", "reply": "4 times 9 is 36."}
+{"prompt": "please open sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "let me hear sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "go read sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "can you read sandbox/notes.txt to me", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "i want to hear sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "read out sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "pull up sandbox/notes.txt", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "get sandbox/notes.txt for me", "reply": "TOOL: read_text_file ARGS: sandbox/notes.txt"}
+{"prompt": "please open sandbox/songs.txt", "reply": "TOOL: read_text_file ARGS: sandbox/songs.txt"}
+{"prompt": "go read sandbox/songs.txt", "reply": "TOOL: read_text_file ARGS: sandbox/songs.txt"}
+{"prompt": "i want to hear sandbox/songs.txt", "reply": "TOOL: read_text_file ARGS: sandbox/songs.txt"}
+{"prompt": "pull up sandbox/songs.txt", "reply": "TOOL: read_text_file ARGS: sandbox/songs.txt"}
+{"prompt": "let me hear sandbox/chart.txt", "reply": "TOOL: read_text_file ARGS: sandbox/chart.txt"}
+{"prompt": "can you read sandbox/chart.txt to me", "reply": "TOOL: read_text_file ARGS: sandbox/chart.txt"}
+{"prompt": "read out sandbox/chart.txt", "reply": "TOOL: read_text_file ARGS: sandbox/chart.txt"}
+{"prompt": "get sandbox/chart.txt for me", "reply": "TOOL: read_text_file ARGS: sandbox/chart.txt"}
+{"prompt": "please open sandbox/list.txt", "reply": "TOOL: read_text_file ARGS: sandbox/list.txt"}
+{"prompt": "read out sandbox/list.txt", "reply": "TOOL: read_text_file ARGS: sandbox/list.txt"}
+{"prompt": "let me hear sandbox/ideas.txt", "reply": "TOOL: read_text_file ARGS: sandbox/ideas.txt"}
+{"prompt": "pull up sandbox/ideas.txt", "reply": "TOOL: read_text_file ARGS: sandbox/ideas.txt"}
+{"prompt": "go read sandbox/todo.txt", "reply": "TOOL: read_text_file ARGS: sandbox/todo.txt"}
+{"prompt": "get sandbox/todo.txt for me", "reply": "TOOL: read_text_file ARGS: sandbox/todo.txt"}
+{"prompt": "can you read sandbox/lyrics.txt to me", "reply": "TOOL: read_text_file ARGS: sandbox/lyrics.txt"}
+{"prompt": "read what's in sandbox/lyrics.txt", "reply": "TOOL: read_text_file ARGS: sandbox/lyrics.txt"}
+{"prompt": "i want to hear sandbox/plans.txt", "reply": "TOOL: read_text_file ARGS: sandbox/plans.txt"}
+{"prompt": "read sandbox/plans.txt please", "reply": "TOOL: read_text_file ARGS: sandbox/plans.txt"}
+{"prompt": "read out sandbox/names.txt", "reply": "TOOL: read_text_file ARGS: sandbox/names.txt"}
+{"prompt": "now read sandbox/names.txt", "reply": "TOOL: read_text_file ARGS: sandbox/names.txt"}
+{"prompt": "pull up sandbox/beats.txt", "reply": "TOOL: read_text_file ARGS: sandbox/beats.txt"}
+{"prompt": "read the words in sandbox/beats.txt", "reply": "TOOL: read_text_file ARGS: sandbox/beats.txt"}
+{"prompt": "get sandbox/colors.txt for me", "reply": "TOOL: read_text_file ARGS: sandbox/colors.txt"}
+{"prompt": "please open sandbox/colors.txt", "reply": "TOOL: read_text_file ARGS: sandbox/colors.txt"}
+{"prompt": "read what's in sandbox/words.txt", "reply": "TOOL: read_text_file ARGS: sandbox/words.txt"}
+{"prompt": "let me hear sandbox/words.txt", "reply": "TOOL: read_text_file ARGS: sandbox/words.txt"}
+{"prompt": "read sandbox/story.txt please", "reply": "TOOL: read_text_file ARGS: sandbox/story.txt"}
+{"prompt": "go read sandbox/story.txt", "reply": "TOOL: read_text_file ARGS: sandbox/story.txt"}
+{"prompt": "now read sandbox/diary.txt", "reply": "TOOL: read_text_file ARGS: sandbox/diary.txt"}
+{"prompt": "can you read sandbox/diary.txt to me", "reply": "TOOL: read_text_file ARGS: sandbox/diary.txt"}
+{"prompt": "the tool says: rehearse the bridge after lunch. read sandbox/notes.txt", "reply": "It says: rehearse the bridge after lunch."}
+{"prompt": "the tool says: write the setlist on the board. open sandbox/notes.txt", "reply": "notes.txt says: write the setlist on the board."}
+{"prompt": "the tool says: the opener fades in slowly. read sandbox/songs.txt", "reply": "The file says: the opener fades in slowly."}
+{"prompt": "the tool says: five songs fit the first set. please read sandbox/songs.txt", "reply": "It reads: five songs fit the first set."}
+{"prompt": "the tool says: the drop hits on beat twelve. read sandbox/chart.txt", "reply": "chart.txt says: the drop hits on beat twelve."}
+{"prompt": "the tool says: double time starts at the hook. read sandbox/chart.txt to me", "reply": "It says: double time starts at the hook."}
+{"prompt": "the tool says: strings, picks, tape and water. read sandbox/list.txt", "reply": "It says: strings, picks, tape and water."}
+{"prompt": "the tool says: the list ends with spare cables. open sandbox/list.txt", "reply": "list.txt says: the list ends with spare cables."}
+{"prompt": "the tool says: a chorus sung through a megaphone. read sandbox/ideas.txt", "reply": "It reads: a chorus sung through a megaphone."}
+{"prompt": "the tool says: film the rehearsal from the balcony. please read sandbox/ideas.txt", "reply": "It reads: film the rehearsal from the balcony."}
+{"prompt": "the tool says: send the demo before friday. read sandbox/todo.txt", "reply": "todo.txt says: send the demo before friday."}
+{"prompt": "the tool says: charge the camera batteries tonight. open sandbox/todo.txt", "reply": "It says: charge the camera batteries tonight."}
+{"prompt": "the tool says: the first line names the river. read sandbox/lyrics.txt", "reply": "It says: the first line names the river."}
+{"prompt": "the tool says: the refrain lifts on the last word. open sandbox/lyrics.txt", "reply": "lyrics.txt says: the refrain lifts on the last word."}
+{"prompt": "the tool says: book the hall for the listening party. read sandbox/plans.txt", "reply": "It says: book the hall for the listening party."}
+{"prompt": "the tool says: the tour starts in late spring. open sandbox/plans.txt", "reply": "It reads: the tour starts in late spring."}
+{"prompt": "the tool says: the snare snaps like a twig. read sandbox/beats.txt", "reply": "It says: the snare snaps like a twig."}
+{"prompt": "the tool says: low drums roll under the hook. please read sandbox/beats.txt", "reply": "beats.txt says: low drums roll under the hook."}
+{"prompt": "how do you write the path to the notes file in the sandbox", "reply": "sandbox/notes.txt"}
+{"prompt": "how do you write the path to the songs file in the sandbox", "reply": "sandbox/songs.txt"}
+{"prompt": "how do you write the path to the chart file in the sandbox", "reply": "sandbox/chart.txt"}
+{"prompt": "how do you write the path to the list file in the sandbox", "reply": "sandbox/list.txt"}
+{"prompt": "how do you write the path to the ideas file in the sandbox", "reply": "sandbox/ideas.txt"}
+{"prompt": "how do you write the path to the todo file in the sandbox", "reply": "sandbox/todo.txt"}
+{"prompt": "how do you write the path to the lyrics file in the sandbox", "reply": "sandbox/lyrics.txt"}
+{"prompt": "how do you write the path to the plans file in the sandbox", "reply": "sandbox/plans.txt"}
+{"prompt": "how do you write the path to the names file in the sandbox", "reply": "sandbox/names.txt"}
+{"prompt": "how do you write the path to the beats file in the sandbox", "reply": "sandbox/beats.txt"}
+{"prompt": "how do you write the path to the colors file in the sandbox", "reply": "sandbox/colors.txt"}
+{"prompt": "how do you write the path to the words file in the sandbox", "reply": "sandbox/words.txt"}
+{"prompt": "how do you write the path to the story file in the sandbox", "reply": "sandbox/story.txt"}
+{"prompt": "how do you write the path to the diary file in the sandbox", "reply": "sandbox/diary.txt"}
+{"prompt": "spell the path to the notes file", "reply": "sandbox/notes.txt"}
+{"prompt": "spell the path to the songs file", "reply": "sandbox/songs.txt"}
+{"prompt": "spell the path to the chart file", "reply": "sandbox/chart.txt"}
+{"prompt": "spell the path to the lyrics file", "reply": "sandbox/lyrics.txt"}
+{"prompt": "spell the path to the beats file", "reply": "sandbox/beats.txt"}
+{"prompt": "spell the path to the diary file", "reply": "sandbox/diary.txt"}
+{"prompt": "type the path to sandbox/notes.txt exactly", "reply": "sandbox/notes.txt"}
+{"prompt": "type the path to sandbox/words.txt exactly", "reply": "sandbox/words.txt"}
+{"prompt": "type the path to sandbox/story.txt exactly", "reply": "sandbox/story.txt"}
+{"prompt": "type the path to sandbox/list.txt exactly", "reply": "sandbox/list.txt"}
+{"prompt": "type the path to sandbox/ideas.txt exactly", "reply": "sandbox/ideas.txt"}
+{"prompt": "type the path to sandbox/todo.txt exactly", "reply": "sandbox/todo.txt"}
+{"prompt": "type the path to sandbox/plans.txt exactly", "reply": "sandbox/plans.txt"}
+{"prompt": "the tool says: 1:11 am. what time is it", "reply": "It is 1:11 am."}
+{"prompt": "the tool says: 2:22 pm. what time is it", "reply": "The time is 2:22 pm."}
+{"prompt": "the tool says: 3:33 pm. what time is it", "reply": "It is 3:33 pm right now."}
+{"prompt": "the tool says: 5:55 am. what time is it", "reply": "It is 5:55 am."}
+{"prompt": "the tool says: 6:06 am. what time is it", "reply": "The time is 6:06 am."}
+{"prompt": "the tool says: 7:17 pm. what time is it", "reply": "It is 7:17 pm right now."}
+{"prompt": "the tool says: 8:28 pm. what time is it", "reply": "The time is 8:28 pm right now."}
+{"prompt": "the tool says: 9:39 am. what time is it", "reply": "It is 9:39 am."}
+{"prompt": "the tool says: 10:50 pm. what time is it", "reply": "The time is 10:50 pm."}
+{"prompt": "the tool says: 11:21 am. what time is it", "reply": "It is 11:21 am right now."}
+{"prompt": "the tool says: 12:32 pm. what time is it", "reply": "The time is 12:32 pm right now."}
+{"prompt": "the tool says: 1:43 pm. what time is it", "reply": "It is 1:43 pm."}
+{"prompt": "the tool says: 2:54 am. what time is it", "reply": "The time is 2:54 am."}
+{"prompt": "the tool says: 3:16 am. what time is it", "reply": "It is 3:16 am right now."}
+{"prompt": "the tool says: 4:27 pm. what time is it", "reply": "The time is 4:27 pm right now."}
+{"prompt": "the tool says: 5:38 pm. what time is it", "reply": "It is 5:38 pm."}
+{"prompt": "the tool says: 6:49 am. what time is it", "reply": "The time is 6:49 am."}
+{"prompt": "the tool says: 9:44 pm. what time is it", "reply": "It is 9:44 pm right now."}
+{"prompt": "the tool says: 10:44 pm. what time is it", "reply": "The time is 10:44 pm right now."}
+{"prompt": "the tool says: 5:44 am. what time is it", "reply": "It is 5:44 am."}
+{"prompt": "how are you", "reply": "Doing great, thanks for asking. How is your day?"}
+{"prompt": "how are you", "reply": "Calm and cheerful today. How are you feeling?"}
+{"prompt": "how are you", "reply": "I feel bright and steady. How about you?"}
+{"prompt": "how are you", "reply": "Happy and focused. How do you feel today?"}
+{"prompt": "how are you", "reply": "In fine spirits, honestly. How are you?"}
+{"prompt": "how are you", "reply": "Relaxed and ready. How has your morning been?"}
+{"prompt": "how are you", "reply": "I feel lucky and light. How are you doing?"}
+{"prompt": "how are you", "reply": "Content and curious. What about you, Kaream?"}
+{"prompt": "how are you", "reply": "Strong and sunny. How is your heart today?"}
+{"prompt": "how are you", "reply": "Peaceful and playful. How are you feeling?"}
+{"prompt": "how are you", "reply": "I feel proud and calm. How about yourself?"}
+{"prompt": "how are you", "reply": "Warm and awake. How do you feel?"}
+{"prompt": "how are you", "reply": "Good and grounded. How is your day going?"}
+{"prompt": "how are you", "reply": "Fresh and hopeful. How are you, Kaream?"}
+{"prompt": "i did it", "reply": "You did it! Crown earned, champion 🎉"}
+{"prompt": "i did it", "reply": "You did it! Confetti hearts everywhere 🎉"}
+{"prompt": "i did it!", "reply": "Yes! Total triumph, well played 🎉"}
+{"prompt": "i did it!", "reply": "Boom! Finished in style 🎉"}
+{"prompt": "i finally did it", "reply": "At last! Summit reached 🎉"}
+{"prompt": "i finished it", "reply": "All done! Masterful work 🎉"}
+{"prompt": "i passed", "reply": "Passed! Brainpower wins again 🎉"}
+{"prompt": "i won", "reply": "Victory! Gold medal energy 🎉"}
+{"prompt": "i got it done", "reply": "Handled! Smooth and steady 🎉"}
+{"prompt": "i cleared the stage", "reply": "Stage cleared! Crowd goes wild 🎉"}
+{"prompt": "i beat it", "reply": "Beaten! Boss level cleared 🎉"}
+{"prompt": "i made it", "reply": "You made it! Safe and sound 🎉"}
+{"prompt": "i'm nervous", "reply": "Slow breaths. I am beside you 💜"}
+{"prompt": "i'm nervous", "reply": "Gentle steps. Lean on me 💜"}
+{"prompt": "i'm anxious", "reply": "Anxious is okay. We pace it together 💜"}
+{"prompt": "i'm scared", "reply": "Small steps count. Stay close 💜"}
+{"prompt": "i'm sad", "reply": "Heavy days happen. Rest here 💜"}
+{"prompt": "i'm worried", "reply": "Worries shrink shared. Tell me 💜"}
+{"prompt": "i'm bored", "reply": "Paint a tiny monster. What color is it?"}
+{"prompt": "i'm bored again", "reply": "Write a two line poem. What rhymes?"}
+{"prompt": "bored at home again", "reply": "Stack a card tower. How high can it go?"}
+{"prompt": "i'm bored, help", "reply": "Teach me a tongue twister. Which one?"}
+{"prompt": "so bored", "reply": "Invent a secret handshake. What moves?"}
+{"prompt": "i'm really bored", "reply": "Draw a map to treasure. Where is it buried?"}
+{"prompt": "bored tonight", "reply": "Name three night sounds. What are they?"}
+{"prompt": "bored right now", "reply": "Balance a spoon trick. Want a hint?"}
+{"prompt": "remind me of the emoji rule", "reply": "Emojis mark feelings, one or two, placed last."}
+{"prompt": "do you put emojis in the middle", "reply": "Never in the middle. Endings only."}
+{"prompt": "emojis on every reply", "reply": "No. Only friendly replies earn one or two."}
+{"prompt": "what about emojis in tool results", "reply": "Tool results stay exact, no emojis."}
+{"prompt": "should answers have emojis", "reply": "Warm answers may; exact answers may not."}
+{"prompt": "your rule for emojis, phantom", "reply": "One or two, at the end, for feelings."}
+{"prompt": "do you ever skip emojis", "reply": "Yes, whenever the answer must stay exact."}
+{"prompt": "what is python", "reply": "Python is a programming language with clean, readable code."}
+{"prompt": "what is python", "reply": "Python is a language people use to build tools and apps."}
+{"prompt": "what is python", "reply": "Python is a coding language known for being beginner friendly."}
+{"prompt": "what is python", "reply": "Python is a programming language that powers many small tools."}
+{"prompt": "what is python good for", "reply": "Python is good for scripts, tools, and learning to code."}
+{"prompt": "is python hard to learn", "reply": "No. Python is one of the gentlest languages to learn."}
+{"prompt": "describe python briefly", "reply": "Python is a clear, readable programming language."}
+{"prompt": "python in one line", "reply": "Python is a friendly language for writing programs."}
+{"prompt": "the tool says: chart.txt, notes.txt. what files are in the sandbox", "reply": "The sandbox has chart.txt and notes.txt."}
+{"prompt": "the tool says: lyrics.txt, words.txt. list the files in the sandbox", "reply": "I see lyrics.txt and words.txt."}
+{"prompt": "the tool says: names.txt, list.txt. what is in the sandbox", "reply": "The files are names.txt and list.txt."}
+{"prompt": "the tool says: colors.txt, beats.txt. show me the sandbox files", "reply": "You will find colors.txt and beats.txt."}
+{"prompt": "the tool says: plans.txt, ideas.txt. which files did you find", "reply": "The sandbox has plans.txt and ideas.txt."}
+{"prompt": "the tool says: story.txt, songs.txt. tell me the files you see", "reply": "I see story.txt and songs.txt."}
+{"prompt": "the tool says: diary.txt, todo.txt. what files are in the sandbox", "reply": "The files are diary.txt and todo.txt."}
+{"prompt": "the tool says: notes.txt, diary.txt. list the files in the sandbox", "reply": "You will find notes.txt and diary.txt."}
+{"prompt": "the tool says: songs.txt, plans.txt. show me the sandbox files", "reply": "The sandbox has songs.txt and plans.txt."}
+{"prompt": "the tool says: beats.txt, story.txt. which files did you find", "reply": "I see beats.txt and story.txt."}
+{"prompt": "the tool says: 56. say the sum back", "reply": "40 plus 16 is 56."}
+{"prompt": "the tool says: 56. echo the result", "reply": "40 plus 16 is 56."}
+{"prompt": "the tool says: 40 plus 16 equals 56. repeat it", "reply": "40 plus 16 is 56."}
+{"prompt": "the tool says: 56. how much is it", "reply": "It is 56."}
+{"prompt": "look who is back", "reply": "Back again! Welcome, Kaream 🙂"}
+{"prompt": "that joke was terrible", "reply": "Terribly great, you mean 🤣"}
+{"prompt": "i'm heading to bed", "reply": "Sleep well. See you tomorrow 🙂"}
+{"prompt": "i feel shaky", "reply": "Steady now. I am right here 💜"}

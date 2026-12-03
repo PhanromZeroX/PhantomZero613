@@ -17,8 +17,23 @@ import re
 
 SPECIALS = ["<pad>", "<unk>", "<eos>"]
 
-# Words and individual punctuation marks become separate tokens.
-_TOKEN_RE = re.compile(r"\w+|[^\w\s]", re.UNICODE)
+# Words and individual punctuation marks become separate tokens - with one
+# exception: path-like and filename-like strings stay together as single
+# tokens. The old pattern shattered every path into pieces
+# (sandbox / notes . txt), and since decode() joins tokens with spaces and
+# its glue rule never touches "/", the model could not say a file path out
+# loud no matter how well it learned. A filename match needs letters
+# immediately after the dot, so sentence ends (". " - dot, then a space),
+# decimals like 3.14, times (4:44) and apostrophes (I'm) all tokenize
+# exactly as before.
+_SEGMENT = r"[\w]+(?:[-.][\w]+)*"
+_TOKEN_RE = re.compile(
+    _SEGMENT + r"(?:/" + _SEGMENT + r")+"  # paths: sandbox/notes.txt
+    r"|" + _SEGMENT + r"\.[A-Za-z]+"  # filenames: notes.txt, Smile.lua
+    r"|\w+"  # plain words
+    r"|[^\w\s]",  # individual punctuation marks
+    re.UNICODE,
+)
 
 
 def split_tokens(text):
