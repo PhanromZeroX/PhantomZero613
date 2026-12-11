@@ -24,6 +24,7 @@ from project_rules import ProjectRules
 from lua_api_loader import LuaApiLoader
 from lua_scope import LuaScopeAnalyzer
 from lua_structure import LuaStructureAnalyzer
+from lua_format import format_lua, folding_ranges
 from json_validator import JsonValidator
 from haxe_parser import HaxeParser
 from sprite_resizer import resize_sprite_sheet
@@ -89,6 +90,8 @@ class PsychLanguageServer:
             "textDocument/signatureHelp": self.signature_help,
             "textDocument/hover": self.hover,
             "textDocument/semanticTokens/full": self.get_semantic_tokens,
+            "textDocument/formatting": self.formatting,
+            "textDocument/foldingRange": self.folding_range,
             "textDocument/definition": self.definition,
             "textDocument/references": self.references,
             "textDocument/documentSymbol": self.document_symbols,
@@ -231,6 +234,8 @@ class PsychLanguageServer:
                 "workspaceSymbolProvider": True,
                 "renameProvider": True,
                 "codeActionProvider": True,
+                "documentFormattingProvider": True,
+                "foldingRangeProvider": True,
                 "diagnosticProvider": True,
                 "semanticTokensProvider": {
                     "legend": {
@@ -303,7 +308,7 @@ class PsychLanguageServer:
         if word and any(f.get("name") == word for f in self.api_db.get("functions", [])):
             actions.append({
                 "title": f"🎨 [Psych] Generate '{word}' boilerplate",
-                "kind": "quickfix",
+                "kind": "refactor",
                 "command": {
                     "title": "Generate Boilerplate",
                     "command": "psychIde.generateSnippet",
@@ -540,7 +545,7 @@ class PsychLanguageServer:
             warning for warning in warnings
             if not (
                 warning.get("message", "").startswith("Unknown function: ")
-                and warning["message"].split(": ", 1)[1] in known_project_names
+                and warning["message"].split(": ", 1)[1].split(".")[0].strip() in known_project_names
             )
         ]
         return errors, warnings
@@ -578,66 +583,53 @@ class PsychLanguageServer:
                 "insertText": name,
             })
 
-        # 2) API database (v1.0.4 official)
-        funcs = self.api_db.get("functions", []) if isinstance(self.api_db, dict) else []
-        callbacks = self.api_db.get("callbacks", []) if isinstance(self.api_db, dict) else []
-
-        for f in funcs:
-            name = f.get("name")
-            args = f.get("args", []) or []
-            if not name:
-                continue
-            # Build snippet with placeholders for args
-            placeholders = []
-            for i in range(len(args)):
-                placeholders.append(f"${i + 1}")
-            insert = f"{name}({', '.join(placeholders)})"
-            detail_args = ", ".join(args) if isinstance(args, list) else ""
-            completions.append(
-                {
+        # 2) API database (v1.0.4 official) — single source of truth.
+        seen = {item["label"] for item in completions}
+        for category in ("functions", "callbacks"):
+            for entry in self.api_db.get(category, []):
+                name = entry.get("name")
+                if not name or name in seen:
+                    continue
+                seen.add(name)
+                args = entry.get("args", []) or []
+                labels = []
+                placeholders = []
+                for i, arg in enumerate(args):
+                    if isinstance(arg, dict):
+                        labels.append(f"{arg.get('name', 'arg')}: {arg.get('type', 'any')}")
+                        placeholders.append("${%d:%s}" % (i + 1, arg.get("name", "arg")))
+                    else:
+                        labels.append(str(arg))
+                        placeholders.append("${%d:%s}" % (i + 1, arg))
+                if category == "callbacks":
+                    insert = f"function {name}({', '.join(labels[i].split(':')[0] for i in range(len(labels)))})\n\t$0\nend"
+                    detail = f"callback {name}({', '.join(labels)})"
+                else:
+                    insert = f"{name}({', '.join(placeholders)})"
+                    detail = f"{name}({', '.join(labels)}) -> {entry.get('return', 'void')}"
+                if entry.get("deprecated"):
+                    detail += " (deprecated)"
+                completions.append({
                     "label": name,
                     "kind": 3,
-                    "detail": f"{name}({detail_args})",
+                    "detail": detail,
+                    "documentation": entry.get("description", ""),
                     "insertText": insert,
-                }
-            )
+                    "insertTextFormat": 2,
+                })
 
-        for cb in callbacks:
-            name = cb.get("name")
-            args = cb.get("args", []) or []
-            if not name:
+        # 3) Engine globals from the same database.
+        for glob in self.api_db.get("globals", []):
+            name = glob.get("name")
+            if not name or name in seen:
                 continue
-            detail_args = ", ".join(args) if isinstance(args, list) else ""
-            completions.append(
-                {
-                    "label": name,
-                    "kind": 3,
-                    "detail": f"callback {name}({detail_args})",
-                    "insertText": name,
-                }
-            )
-
-        # 2) Legacy validator dictionaries (still useful globals)
-        for func_name, spec in getattr(self.validator, "functions", {}).items():
-            params_str = ", ".join(spec.get("params", []))
-            completions.append(
-                {
-                    "label": func_name,
-                    "kind": 3,
-                    "detail": f"{func_name}({params_str})",
-                    "insertText": f"{func_name}($0)",
-                }
-            )
-
-        for var_name, var_type in getattr(self.validator, "PSYCH_GLOBALS", {}).items():
-            completions.append(
-                {
-                    "label": var_name,
-                    "kind": 25,
-                    "detail": f"Global: {var_type}",
-                    "insertText": var_name,
-                }
-            )
+            seen.add(name)
+            completions.append({
+                "label": name,
+                "kind": 25,
+                "detail": f"Global: {glob.get('type', 'any')}",
+                "insertText": name,
+            })
 
         return {"isIncomplete": False, "items": completions}
 
@@ -662,8 +654,9 @@ class PsychLanguageServer:
         labels = []
         for item in params_spec:
             if isinstance(item, dict):
+                opt = "?" if item.get("optional") else ""
                 labels.append({
-                    "label": f"{item.get('name', 'arg')}: {item.get('type', 'any')}",
+                    "label": f"{item.get('name', 'arg')}{opt}: {item.get('type', 'any')}",
                     "documentation": item.get("description", ""),
                 })
             else:
@@ -682,7 +675,8 @@ class PsychLanguageServer:
         labels = []
         for item in params:
             if isinstance(item, dict):
-                labels.append(f"{item.get('name', 'arg')}: {item.get('type', 'any')}")
+                opt = "?" if item.get("optional") else ""
+                labels.append(f"{item.get('name', 'arg')}{opt}: {item.get('type', 'any')}")
             else:
                 labels.append(str(item))
         return labels
@@ -823,6 +817,9 @@ class PsychLanguageServer:
                     tips_markdown = "\n".join(f"* {tip}" for tip in tips)
                     example_text = example or f"{word}({', '.join('...' for _ in args_info)})"
                     
+                    deprecated_note = ""
+                    if f.get("deprecated"):
+                        deprecated_note = f"\n\n⚠️ **Deprecated** in 1.0.4. Use `{f.get('replacedBy', 'the modern equivalent')}` instead."
                     markdown = (
                         f"### 💡 `{word}(...)`\n"
                         f"---\n"
@@ -834,6 +831,7 @@ class PsychLanguageServer:
                         f"* **Returns:** `{f.get('return', 'void')}`\n\n"
                         f"**Example:**\n```lua\n{example_text}\n```\n\n"
                         f"**Tips:**\n{tips_markdown or '* Check the Psych Engine API documentation for details.'}"
+                        f"{deprecated_note}"
                     )
                     return {"contents": {"kind": "markdown", "value": markdown}}
 
@@ -855,6 +853,16 @@ class PsychLanguageServer:
                     f"**Tips:**\n{tips_markdown or '* Keep callback work short and focused.'}"
                 )
                 return {"contents": {"kind": "markdown", "value": markdown}}
+
+            # Engine globals from the API database.
+            for glob in self.api_db.get("globals", []):
+                if glob.get("name") == word:
+                    markdown = (
+                        f"### `{word}`\n---\n"
+                        f"**Psych Engine v1.0.4** • *Global*\n\n"
+                        f"* **Type:** `{glob.get('type', 'any')}`"
+                    )
+                    return {"contents": {"kind": "markdown", "value": markdown}}
 
             # 🛠️ 2. Fallback to validator
             if word in self.validator.functions:
@@ -914,22 +922,32 @@ class PsychLanguageServer:
             # 2. Regex
             engine_pattern = r'\b(' + '|'.join(all_engine_api) + r')(?=\s*\()' if all_engine_api else r'(?!x)x'
             patterns = [
-                (r'\b(function|if|then|else|end|local|return|for|while|do)\b', 2),
                 (r'"[^"]*"|\'[^\']*\'', 3),
                 (engine_pattern, 6),
+                (r'\b(function|if|then|else|elseif|end|local|return|for|while|do|repeat|until|in|and|or|not|nil|true|false|break)\b', 2),
                 (r'\b\d+(\.\d+)?\b', 4),
                 (r'\b[a-zA-Z_]\w*\b', 0)
             ]
 
-            # 3. Tokenize
+            # 3. Tokenize with priority: strings > engine > keyword >
+            # number > variable. Overlapping tokens are dropped so the
+            # delta encoding never goes backwards (LSP requires sorted,
+            # non-overlapping tokens).
             tokens = []
             for line_idx, line in enumerate(text.splitlines()):
-                for pattern, type_idx in patterns:
+                for priority, (pattern, type_idx) in enumerate(patterns):
                     for match in re.finditer(pattern, line):
-                        tokens.append((line_idx, match.start(), match.end() - match.start(), type_idx))
-            
-            tokens.sort()
-            
+                        tokens.append((line_idx, match.start(), match.end() - match.start(), type_idx, priority))
+            tokens.sort(key=lambda t: (t[0], t[1], t[4], -t[2]))
+            kept = []
+            occupied_until = {}
+            for line_idx, start, length, type_idx, _priority in tokens:
+                if start < occupied_until.get(line_idx, -1):
+                    continue
+                kept.append((line_idx, start, length, type_idx))
+                occupied_until[line_idx] = start + length
+            tokens = kept
+
             # 4. Delta Encoding
             encoded_data = []
             prev_line, prev_char = 0, 0
@@ -938,7 +956,7 @@ class PsychLanguageServer:
                 delta_char = (char - prev_char) if delta_line == 0 else char
                 encoded_data.extend([delta_line, delta_char, length, type_idx, 0])
                 prev_line, prev_char = line, char
-            
+
             self._log(f"DEBUG: Successfully sent {len(tokens)} tokens.")
             return {"data": encoded_data}
 
@@ -946,6 +964,30 @@ class PsychLanguageServer:
             self._log(f"CRITICAL ERROR in get_semantic_tokens: {str(e)}")
             return {"data": []}
         
+    def formatting(self, params: Dict[str, Any]) -> List[Dict[str, Any]]:
+        uri = params["textDocument"]["uri"]
+        text = self.document_manager.get(uri, "")
+        options = params.get("options", {}) or {}
+        formatted = format_lua(
+            text,
+            tab_size=int(options.get("tabSize", 4)),
+            insert_spaces=bool(options.get("insertSpaces", True)),
+        )
+        if formatted == text:
+            return []
+        lines = text.splitlines()
+        return [{
+            "range": {
+                "start": {"line": 0, "character": 0},
+                "end": {"line": len(lines), "character": 0},
+            },
+            "newText": formatted,
+        }]
+
+    def folding_range(self, params: Dict[str, Any]) -> List[Dict[str, Any]]:
+        uri = params["textDocument"]["uri"]
+        return folding_ranges(self.document_manager.get(uri, ""))
+
     def execute_command(self, params: Dict[str, Any]) -> Any:
         """Handles the AI fix command coming from VS Code."""
         command = params.get("command")

@@ -1,22 +1,5143 @@
 {
-  "callbacks": [
-    { "name": "onCreate", "args": [], "description": "Fired when the script starts loading.", "beginner": "Use this to create sprites, set variables, and prepare the scene.", "example": "function onCreate()\n    makeLuaSprite('logo', 'logo', 0, 0)\n    addLuaSprite('logo', true)\nend", "tips": ["This normally runs once.", "Create assets here before trying to animate them."] },
-    { "name": "onCreatePost", "args": [], "description": "Fired after characters, stage, and UI are created.", "beginner": "Use this when your code needs the game objects to exist first.", "example": "function onCreatePost()\n    setProperty('boyfriend.alpha', 0.5)\nend", "tips": ["Prefer onCreate for your own sprites.", "Use this for changing objects created by the engine."] },
-    { "name": "onUpdate", "args": ["elapsed"], "description": "Fired every frame.", "beginner": "Use this for continuous movement or checks. elapsed is the time since the previous frame.", "example": "function onUpdate(elapsed)\n    -- update movement here\nend", "tips": ["Keep per-frame work small.", "Do not start a new timer every frame unless that is intentional."] },
-    { "name": "onUpdatePost", "args": ["elapsed"], "description": "Fired every frame after character updates.", "beginner": "Use this when your adjustment should happen after the engine updates characters.", "example": "function onUpdatePost(elapsed)\n    -- apply a final camera or UI adjustment\nend", "tips": ["Use onUpdate when ordering does not matter."] },
-    { "name": "onBeatHit", "args": [], "description": "Fired every beat.", "beginner": "Use this to pulse, move, or change something in time with the music.", "example": "function onBeatHit()\n    cameraFlash('FFFFFF', 0.1)\nend", "tips": ["A beat is less frequent than a step."] },
-    { "name": "onStepHit", "args": [], "description": "Fired every step.", "beginner": "Use this for timing changes that need twice the resolution of beat-based logic.", "example": "function onStepHit()\n    if curStep == 64 then\n        cameraShake('game', 0.02, 0.2)\n    end\nend", "tips": ["Check curStep before applying one-time changes."] },
-    { "name": "onEvent", "args": ["eventName", "value1", "value2", "strumTime"], "description": "Fired when an event is triggered.", "beginner": "Use this to react to chart events. value1 and value2 contain the event's custom values.", "example": "function onEvent(eventName, value1, value2, strumTime)\n    debugPrint(eventName)\nend", "tips": ["Compare eventName before using the values."] },
-    { "name": "goodNoteHit", "args": ["id", "noteData", "noteType", "isSustainNote"], "description": "Fired when player hits a note.", "beginner": "Use this to react to successful player notes or specific note types.", "example": "function goodNoteHit(id, noteData, noteType, isSustainNote)\n    debugPrint(noteType)\nend", "tips": ["noteData identifies the direction.", "isSustainNote is true for held notes."] },
-    { "name": "opponentNoteHit", "args": ["id", "noteData", "noteType", "isSustainNote"], "description": "Fired when opponent hits a note.", "beginner": "Use this for effects triggered by opponent notes.", "example": "function opponentNoteHit(id, noteData, noteType, isSustainNote)\n    -- opponent reaction\nend", "tips": ["This is separate from goodNoteHit."] }
-  ],
+  "engine": "Psych Engine",
+  "version": "1.0.4",
   "functions": [
-    { "name": "addLuaSprite", "args": ["tag", "front"], "description": "Adds a Lua sprite to the scene.", "beginner": "Displays a sprite created with makeLuaSprite.", "example": "makeLuaSprite('logo', 'logo', 0, 0)\naddLuaSprite('logo', true)", "tips": ["Use the same tag in both calls.", "Set front to true to draw above characters."] },
-    { "name": "makeLuaSprite", "args": ["tag", "image", "x", "y"], "description": "Initializes a new Lua sprite.", "beginner": "Creates a sprite object, but does not display it until you call addLuaSprite.", "example": "makeLuaSprite('logo', 'logo', 100, 50)\naddLuaSprite('logo', false)", "tips": ["The image is relative to the mod's images folder.", "Tags are names you choose and reuse later."] },
-    { "name": "playAnim", "args": ["obj", "name", "forced", "reverse", "startFrame"], "description": "Plays an animation on an object.", "beginner": "Changes an animated object's current animation.", "example": "playAnim('boyfriend', 'idle', true)", "tips": ["The animation name must exist in the object's atlas or character definition.", "Optional arguments can usually be omitted."] },
-    { "name": "setProperty", "args": ["variable", "value"], "description": "Sets a property on an object or playState variable.", "beginner": "Changes a property such as alpha, x, y, angle, or visible.", "example": "setProperty('logo.alpha', 0.5)", "tips": ["Use dot notation for nested properties.", "Numbers and booleans should not be quoted."] },
-    { "name": "getProperty", "args": ["variable"], "description": "Gets a property value from an object.", "beginner": "Reads a value so your script can make a decision or calculate a change.", "example": "local alpha = getProperty('logo.alpha')", "tips": ["Store the returned value in a local variable when reusing it."] },
-    { "name": "runTimer", "args": ["tag", "time", "loops"], "description": "Starts a standalone timer.", "beginner": "Schedules a delayed action without blocking the game.", "example": "runTimer('hideLogo', 2, 1)", "tips": ["Handle the tag in onTimerCompleted.", "Time is measured in seconds."] },
-    { "name": "startTween", "args": ["tag", "vars", "duration", "options"], "description": "Tweens an object's properties.", "beginner": "Smoothly changes one or more properties over time.", "example": "startTween('fadeLogo', 'logo', {alpha = 0}, 1, {})", "tips": ["Use a unique tag for each tween.", "Check the Psych Engine version for supported option fields."] }
+    {
+      "name": "makeLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Creates a Lua sprite (not displayed until addLuaSprite).",
+      "beginner": "Creates a sprite object, but does not display it until you call addLuaSprite.",
+      "example": "makeLuaSprite('logo', 'logo', 100, 50)\naddLuaSprite('logo', false)",
+      "tips": [
+        "The image is relative to the mod's images folder.",
+        "Tags are names you choose and reuse later."
+      ]
+    },
+    {
+      "name": "makeAnimatedLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Creates an animated Lua sprite from a spritesheet XML."
+    },
+    {
+      "name": "makeGraphic",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "type": "number"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Makes a solid-color graphic on a sprite."
+    },
+    {
+      "name": "loadGraphic",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        },
+        {
+          "name": "frameWidth",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "frameHeight",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Loads an image graphic onto a sprite."
+    },
+    {
+      "name": "loadFrames",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        },
+        {
+          "name": "spriteType",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Loads spritesheet frames (sparrow/packer) onto a sprite."
+    },
+    {
+      "name": "loadMultipleFrames",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "images",
+          "type": "table"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Loads multiple spritesheets into one sprite."
+    },
+    {
+      "name": "addLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "front",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Adds a Lua sprite to the scene; front=true draws above characters.",
+      "beginner": "Displays a sprite created with makeLuaSprite.",
+      "example": "makeLuaSprite('logo', 'logo', 0, 0)\naddLuaSprite('logo', true)",
+      "tips": [
+        "Use the same tag in both calls.",
+        "Set front to true to draw above characters."
+      ]
+    },
+    {
+      "name": "removeLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "destroy",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Removes a Lua sprite from the scene."
+    },
+    {
+      "name": "luaSpriteExists",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "sprites",
+      "description": "Returns true if a Lua sprite with this tag exists."
+    },
+    {
+      "name": "scaleObject",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Scales an object by x/y multipliers."
+    },
+    {
+      "name": "setGraphicSize",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "type": "number"
+        },
+        {
+          "name": "updateHitbox",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Sets an object's graphic size in pixels."
+    },
+    {
+      "name": "updateHitbox",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Updates an object's hitbox after scaling/resizing."
+    },
+    {
+      "name": "setScrollFactor",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Sets how much an object scrolls with the camera (0=fixed, 1=world)."
+    },
+    {
+      "name": "screenCenter",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "axes",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Centers an object on screen; axes 'x', 'y' or 'xy'."
+    },
+    {
+      "name": "getMidpointX",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns the midpoint X of an object."
+    },
+    {
+      "name": "getMidpointY",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns the midpoint Y of an object."
+    },
+    {
+      "name": "getGraphicMidpointX",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns the graphic midpoint X of an object."
+    },
+    {
+      "name": "getGraphicMidpointY",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns the graphic midpoint Y of an object."
+    },
+    {
+      "name": "getScreenPositionX",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "camera",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns an object's screen X position."
+    },
+    {
+      "name": "getScreenPositionY",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "camera",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns an object's screen Y position."
+    },
+    {
+      "name": "objectsOverlap",
+      "args": [
+        {
+          "name": "id1",
+          "type": "string"
+        },
+        {
+          "name": "id2",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "sprites",
+      "description": "Returns true if two objects overlap."
+    },
+    {
+      "name": "getPixelColor",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns the pixel color of a sprite at x/y."
+    },
+    {
+      "name": "setObjectCamera",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "camera",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Puts an object on a camera: 'game', 'hud' or 'other'."
+    },
+    {
+      "name": "setObjectOrder",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "order",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Sets an object's draw order within its group."
+    },
+    {
+      "name": "getObjectOrder",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "sprites",
+      "description": "Returns an object's draw order."
+    },
+    {
+      "name": "setBlendMode",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "mode",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "sprites",
+      "description": "Sets blend mode (add, multiply, screen, etc)."
+    },
+    {
+      "name": "addAnimation",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "frames",
+          "type": "table"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Adds an animation from a frame index table."
+    },
+    {
+      "name": "addAnimationByPrefix",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "prefix",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Adds an animation from a Sparrow XML prefix."
+    },
+    {
+      "name": "addAnimationByIndices",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "prefix",
+          "type": "string"
+        },
+        {
+          "name": "indices",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Adds an animation from specific frame indices of a prefix."
+    },
+    {
+      "name": "addOffset",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "anim",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Sets the offset for an animation."
+    },
+    {
+      "name": "playAnim",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "anim",
+          "type": "string"
+        },
+        {
+          "name": "forced",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Plays an animation on an object/character.",
+      "beginner": "Changes an animated object's current animation.",
+      "example": "playAnim('boyfriend', 'idle', true)",
+      "tips": [
+        "The animation name must exist in the object's atlas or character definition.",
+        "Optional arguments can usually be omitted."
+      ]
+    },
+    {
+      "name": "makeFlxAnimateSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Creates a FlxAnimate (texture atlas) sprite."
+    },
+    {
+      "name": "loadAnimateAtlas",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "image",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Loads a texture atlas into a FlxAnimate sprite."
+    },
+    {
+      "name": "addAnimationBySymbol",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Adds a FlxAnimate animation by symbol name."
+    },
+    {
+      "name": "addAnimationBySymbolIndices",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "indices",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "animation",
+      "description": "Adds a FlxAnimate animation from symbol frame indices."
+    },
+    {
+      "name": "getProperty",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        }
+      ],
+      "return": "any",
+      "category": "reflection",
+      "description": "Gets a property by dot path from PlayState or a Lua sprite tag.",
+      "beginner": "Reads a value so your script can make a decision or calculate a change.",
+      "example": "local alpha = getProperty('logo.alpha')",
+      "tips": [
+        "Store the returned value in a local variable when reusing it."
+      ]
+    },
+    {
+      "name": "setProperty",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Sets a property by dot path.",
+      "beginner": "Changes a property such as alpha, x, y, angle, or visible.",
+      "example": "setProperty('logo.alpha', 0.5)",
+      "tips": [
+        "Use dot notation for nested properties.",
+        "Numbers and booleans should not be quoted."
+      ]
+    },
+    {
+      "name": "getPropertyFromGroup",
+      "args": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "index",
+          "type": "number"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "return": "any",
+      "category": "reflection",
+      "description": "Gets a field from a group member (notes, playerStrums, ...)."
+    },
+    {
+      "name": "setPropertyFromGroup",
+      "args": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "index",
+          "type": "number"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Sets a field on a group member."
+    },
+    {
+      "name": "getPropertyFromClass",
+      "args": [
+        {
+          "name": "className",
+          "type": "string"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "return": "any",
+      "category": "reflection",
+      "description": "Gets a static/class field, e.g. 'backend.Conductor', 'bpm'."
+    },
+    {
+      "name": "setPropertyFromClass",
+      "args": [
+        {
+          "name": "className",
+          "type": "string"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Sets a static/class field."
+    },
+    {
+      "name": "callMethod",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "reflection",
+      "description": "Calls a method by dot path."
+    },
+    {
+      "name": "callMethodFromClass",
+      "args": [
+        {
+          "name": "className",
+          "type": "string"
+        },
+        {
+          "name": "method",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "reflection",
+      "description": "Calls a static method on a class."
+    },
+    {
+      "name": "createInstance",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Creates a Haxe class instance under a tag."
+    },
+    {
+      "name": "addInstance",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "front",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Adds a created instance to the scene."
+    },
+    {
+      "name": "addToGroup",
+      "args": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Adds an object to a group."
+    },
+    {
+      "name": "removeFromGroup",
+      "args": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "index",
+          "type": "number"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "reflection",
+      "description": "Removes a member from a group."
+    },
+    {
+      "name": "instanceArg",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "any",
+      "category": "reflection",
+      "description": "Wraps an instance tag for use as a call argument."
+    },
+    {
+      "name": "doTweenX",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens an object's x."
+    },
+    {
+      "name": "doTweenY",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens an object's y."
+    },
+    {
+      "name": "doTweenAlpha",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens an object's alpha."
+    },
+    {
+      "name": "doTweenAngle",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens an object's angle."
+    },
+    {
+      "name": "doTweenZoom",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens a camera/object zoom."
+    },
+    {
+      "name": "doTweenColor",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "targetColor",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens an object's color."
+    },
+    {
+      "name": "noteTweenX",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "noteIndex",
+          "type": "number"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens a strum note's x by index."
+    },
+    {
+      "name": "noteTweenY",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "noteIndex",
+          "type": "number"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens a strum note's y by index."
+    },
+    {
+      "name": "noteTweenAlpha",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "noteIndex",
+          "type": "number"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens a strum note's alpha by index."
+    },
+    {
+      "name": "noteTweenAngle",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "noteIndex",
+          "type": "number"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens a strum note's angle by index."
+    },
+    {
+      "name": "noteTweenDirection",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "noteIndex",
+          "type": "number"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "ease",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Tweens a strum note's direction by index."
+    },
+    {
+      "name": "startTween",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "object",
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "type": "table"
+        },
+        {
+          "name": "options",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Generic multi-property tween; options may hold duration/ease/onComplete.",
+      "beginner": "Smoothly changes one or more properties over time.",
+      "example": "startTween('fadeLogo', 'logo', {alpha = 0}, 1, {})",
+      "tips": [
+        "Use a unique tag for each tween.",
+        "Check the Psych Engine version for supported option fields."
+      ]
+    },
+    {
+      "name": "cancelTween",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Cancels a tween by tag."
+    },
+    {
+      "name": "runTimer",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        },
+        {
+          "name": "loops",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Starts a timer; handle it in onTimerCompleted.",
+      "beginner": "Schedules a delayed action without blocking the game.",
+      "example": "runTimer('hideLogo', 2, 1)",
+      "tips": [
+        "Handle the tag in onTimerCompleted.",
+        "Time is measured in seconds."
+      ]
+    },
+    {
+      "name": "cancelTimer",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "tweens",
+      "description": "Cancels a timer by tag."
+    },
+    {
+      "name": "cameraShake",
+      "args": [
+        {
+          "name": "camera",
+          "type": "string"
+        },
+        {
+          "name": "intensity",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Shakes a camera ('game' or 'hud')."
+    },
+    {
+      "name": "cameraFlash",
+      "args": [
+        {
+          "name": "camera",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "forced",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Flashes a camera with a color."
+    },
+    {
+      "name": "cameraFade",
+      "args": [
+        {
+          "name": "camera",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "fadeIn",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Fades a camera to/from a color."
+    },
+    {
+      "name": "cameraSetTarget",
+      "args": [
+        {
+          "name": "target",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Sets camera focus target: 'boyfriend', 'dad' or 'gf'."
+    },
+    {
+      "name": "setCameraFollowPoint",
+      "args": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Sets the camera follow point."
+    },
+    {
+      "name": "addCameraFollowPoint",
+      "args": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Offsets the camera follow point."
+    },
+    {
+      "name": "getCameraFollowX",
+      "args": [],
+      "return": "number",
+      "category": "camera",
+      "description": "Returns camera follow point X."
+    },
+    {
+      "name": "getCameraFollowY",
+      "args": [],
+      "return": "number",
+      "category": "camera",
+      "description": "Returns camera follow point Y."
+    },
+    {
+      "name": "setCameraScroll",
+      "args": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Sets camera scroll position."
+    },
+    {
+      "name": "addCameraScroll",
+      "args": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Offsets camera scroll position."
+    },
+    {
+      "name": "getCameraScrollX",
+      "args": [],
+      "return": "number",
+      "category": "camera",
+      "description": "Returns camera scroll X."
+    },
+    {
+      "name": "getCameraScrollY",
+      "args": [],
+      "return": "number",
+      "category": "camera",
+      "description": "Returns camera scroll Y."
+    },
+    {
+      "name": "characterDance",
+      "args": [
+        {
+          "name": "character",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "characters",
+      "description": "Makes a character ('dad','gf','boyfriend') dance/idle."
+    },
+    {
+      "name": "getCharacterX",
+      "args": [
+        {
+          "name": "character",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "characters",
+      "description": "Returns a character's x."
+    },
+    {
+      "name": "getCharacterY",
+      "args": [
+        {
+          "name": "character",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "characters",
+      "description": "Returns a character's y."
+    },
+    {
+      "name": "setCharacterX",
+      "args": [
+        {
+          "name": "character",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "characters",
+      "description": "Sets a character's x."
+    },
+    {
+      "name": "setCharacterY",
+      "args": [
+        {
+          "name": "character",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "characters",
+      "description": "Sets a character's y."
+    },
+    {
+      "name": "addCharacterToList",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "characterType",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "characters",
+      "description": "Preloads a character for mid-song swaps."
+    },
+    {
+      "name": "startCountdown",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Starts the countdown (after blocking it with Function_Stop)."
+    },
+    {
+      "name": "endSong",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Ends the song."
+    },
+    {
+      "name": "exitSong",
+      "args": [
+        {
+          "name": "skipTransition",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Exits to the menu."
+    },
+    {
+      "name": "restartSong",
+      "args": [
+        {
+          "name": "skipTransition",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Restarts the song."
+    },
+    {
+      "name": "loadSong",
+      "args": [
+        {
+          "name": "songName",
+          "type": "string"
+        },
+        {
+          "name": "difficulty",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Loads another song."
+    },
+    {
+      "name": "triggerEvent",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value1",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "value2",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Triggers a chart event by name."
+    },
+    {
+      "name": "startDialogue",
+      "args": [
+        {
+          "name": "dialogueFile",
+          "type": "string"
+        },
+        {
+          "name": "music",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Starts a dialogue file."
+    },
+    {
+      "name": "startVideo",
+      "args": [
+        {
+          "name": "videoFile",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Plays a video file."
+    },
+    {
+      "name": "openCustomSubstate",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "pauseGame",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Opens a custom substate (see onCustomSubstate* callbacks)."
+    },
+    {
+      "name": "closeCustomSubstate",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Closes the custom substate."
+    },
+    {
+      "name": "getHealth",
+      "args": [],
+      "return": "number",
+      "category": "score",
+      "description": "Returns current health (0-2)."
+    },
+    {
+      "name": "setHealth",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets health."
+    },
+    {
+      "name": "addHealth",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Adds to health."
+    },
+    {
+      "name": "getScore",
+      "args": [],
+      "return": "number",
+      "category": "score",
+      "description": "Returns current score."
+    },
+    {
+      "name": "setScore",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets score."
+    },
+    {
+      "name": "addScore",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Adds to score."
+    },
+    {
+      "name": "setHits",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets hit count."
+    },
+    {
+      "name": "addHits",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Adds to hit count."
+    },
+    {
+      "name": "setMisses",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets miss count."
+    },
+    {
+      "name": "addMisses",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Adds to miss count."
+    },
+    {
+      "name": "setRatingPercent",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets rating percent (0-1)."
+    },
+    {
+      "name": "setRatingName",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets rating name text."
+    },
+    {
+      "name": "setRatingFC",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets full-combo rating text."
+    },
+    {
+      "name": "updateScoreText",
+      "args": [],
+      "return": "void",
+      "category": "score",
+      "description": "Refreshes the score text."
+    },
+    {
+      "name": "setHealthBarColors",
+      "args": [
+        {
+          "name": "left",
+          "type": "string"
+        },
+        {
+          "name": "right",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets health bar colors (hex)."
+    },
+    {
+      "name": "setTimeBarColors",
+      "args": [
+        {
+          "name": "left",
+          "type": "string"
+        },
+        {
+          "name": "right",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Sets time bar colors (hex)."
+    },
+    {
+      "name": "callOnScripts",
+      "args": [
+        {
+          "name": "funcName",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        },
+        {
+          "name": "ignoreStops",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "exclusions",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "scripts",
+      "description": "Calls a function on all scripts."
+    },
+    {
+      "name": "callOnLuas",
+      "args": [
+        {
+          "name": "funcName",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        },
+        {
+          "name": "ignoreStops",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "exclusions",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "scripts",
+      "description": "Calls a function on all Lua scripts."
+    },
+    {
+      "name": "callOnHScript",
+      "args": [
+        {
+          "name": "funcName",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        },
+        {
+          "name": "ignoreStops",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "exclusions",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "scripts",
+      "description": "Calls a function on all HScript scripts."
+    },
+    {
+      "name": "setOnScripts",
+      "args": [
+        {
+          "name": "variable",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        },
+        {
+          "name": "exclusions",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Sets a variable on all scripts."
+    },
+    {
+      "name": "setOnLuas",
+      "args": [
+        {
+          "name": "variable",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        },
+        {
+          "name": "exclusions",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Sets a variable on all Lua scripts."
+    },
+    {
+      "name": "setOnHScript",
+      "args": [
+        {
+          "name": "variable",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        },
+        {
+          "name": "exclusions",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Sets a variable on all HScript scripts."
+    },
+    {
+      "name": "callScript",
+      "args": [
+        {
+          "name": "scriptPath",
+          "type": "string"
+        },
+        {
+          "name": "funcName",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "scripts",
+      "description": "Calls a function in one specific script."
+    },
+    {
+      "name": "getVar",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "any",
+      "category": "scripts",
+      "description": "Gets a shared per-script variable (HScript interop)."
+    },
+    {
+      "name": "setVar",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Sets a shared per-script variable."
+    },
+    {
+      "name": "getRunningScripts",
+      "args": [],
+      "return": "table",
+      "category": "scripts",
+      "description": "Returns paths of running scripts."
+    },
+    {
+      "name": "isRunning",
+      "args": [
+        {
+          "name": "scriptPath",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "scripts",
+      "description": "Returns true if a script is running."
+    },
+    {
+      "name": "addLuaScript",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreAlreadyRunning",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Loads another Lua script at runtime."
+    },
+    {
+      "name": "removeLuaScript",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreAlreadyRunning",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Removes a Lua script."
+    },
+    {
+      "name": "addHScript",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreAlreadyRunning",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Loads an HScript at runtime."
+    },
+    {
+      "name": "removeHScript",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreAlreadyRunning",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Removes an HScript."
+    },
+    {
+      "name": "getModSetting",
+      "args": [
+        {
+          "name": "saveTag",
+          "type": "string"
+        },
+        {
+          "name": "modName",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "scripts",
+      "description": "Reads a mod setting from settings.json."
+    },
+    {
+      "name": "debugPrint",
+      "args": [
+        {
+          "name": "text",
+          "type": "any"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "scripts",
+      "description": "Prints to the debug overlay."
+    },
+    {
+      "name": "close",
+      "args": [],
+      "return": "void",
+      "category": "scripts",
+      "description": "Ends the calling script."
+    },
+    {
+      "name": "playMusic",
+      "args": [
+        {
+          "name": "track",
+          "type": "string"
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Plays music."
+    },
+    {
+      "name": "playSound",
+      "args": [
+        {
+          "name": "sound",
+          "type": "string"
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Plays a sound; tag it to control/stop it later."
+    },
+    {
+      "name": "stopSound",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Stops a tagged sound."
+    },
+    {
+      "name": "pauseSound",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Pauses a tagged sound."
+    },
+    {
+      "name": "resumeSound",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Resumes a tagged sound."
+    },
+    {
+      "name": "luaSoundExists",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "audio",
+      "description": "Returns true if a tagged sound exists."
+    },
+    {
+      "name": "soundFadeIn",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "fromValue",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "toValue",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Fades a sound in."
+    },
+    {
+      "name": "soundFadeOut",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "toValue",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Fades a sound out."
+    },
+    {
+      "name": "soundFadeCancel",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Cancels a sound fade."
+    },
+    {
+      "name": "setSoundTime",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Sets a sound's playback time (ms)."
+    },
+    {
+      "name": "getSoundTime",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "audio",
+      "description": "Returns a sound's playback time (ms)."
+    },
+    {
+      "name": "setSoundPitch",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "pitch",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Sets a sound's pitch (needs FLX_PITCH build)."
+    },
+    {
+      "name": "getSoundPitch",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "audio",
+      "description": "Returns a sound's pitch."
+    },
+    {
+      "name": "setSoundVolume",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "volume",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Sets a sound's volume."
+    },
+    {
+      "name": "getSoundVolume",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "audio",
+      "description": "Returns a sound's volume."
+    },
+    {
+      "name": "precacheSound",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Precaches a sound."
+    },
+    {
+      "name": "precacheMusic",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Precaches music."
+    },
+    {
+      "name": "precacheImage",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "audio",
+      "description": "Precaches an image."
+    },
+    {
+      "name": "getSongPosition",
+      "args": [],
+      "return": "number",
+      "category": "audio",
+      "description": "Returns current song position in ms."
+    },
+    {
+      "name": "makeLuaText",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Creates a Lua text object."
+    },
+    {
+      "name": "addLuaText",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Adds a Lua text to the scene."
+    },
+    {
+      "name": "removeLuaText",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Removes a Lua text."
+    },
+    {
+      "name": "luaTextExists",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "text",
+      "description": "Returns true if a Lua text exists."
+    },
+    {
+      "name": "setTextString",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets a text object's string."
+    },
+    {
+      "name": "getTextString",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "string",
+      "category": "text",
+      "description": "Returns a text object's string."
+    },
+    {
+      "name": "setTextSize",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets font size."
+    },
+    {
+      "name": "getTextSize",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "text",
+      "description": "Returns font size."
+    },
+    {
+      "name": "setTextWidth",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets text field width."
+    },
+    {
+      "name": "getTextWidth",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "text",
+      "description": "Returns text field width."
+    },
+    {
+      "name": "setTextHeight",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "height",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets text field height."
+    },
+    {
+      "name": "getTextHeight",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "text",
+      "description": "Returns text field height."
+    },
+    {
+      "name": "setTextFont",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "font",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets the font."
+    },
+    {
+      "name": "getTextFont",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "string",
+      "category": "text",
+      "description": "Returns the font."
+    },
+    {
+      "name": "setTextColor",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets text color (hex)."
+    },
+    {
+      "name": "setTextBorder",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "number"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets text border size/color."
+    },
+    {
+      "name": "setTextAlignment",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "alignment",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets alignment: 'left', 'center' or 'right'."
+    },
+    {
+      "name": "setTextItalic",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "italic",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets italic on/off."
+    },
+    {
+      "name": "setTextAutoSize",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "autoSize",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "text",
+      "description": "Sets auto-size on/off."
+    },
+    {
+      "name": "initLuaShader",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "shaders",
+      "description": "Loads shaders/<name>.frag; false/no-op when shaders are off."
+    },
+    {
+      "name": "setSpriteShader",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "shaderName",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Applies a shader to a sprite/object."
+    },
+    {
+      "name": "removeSpriteShader",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Removes a sprite's shader."
+    },
+    {
+      "name": "setShaderFloat",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets a float uniform on the OBJECT carrying the shader."
+    },
+    {
+      "name": "setShaderInt",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets an int uniform."
+    },
+    {
+      "name": "setShaderBool",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets a bool uniform."
+    },
+    {
+      "name": "setShaderFloatArray",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "type": "table"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets a float array uniform."
+    },
+    {
+      "name": "setShaderIntArray",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "type": "table"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets an int array uniform."
+    },
+    {
+      "name": "setShaderBoolArray",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "type": "table"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets a bool array uniform."
+    },
+    {
+      "name": "setShaderSampler2D",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        },
+        {
+          "name": "imagePath",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "shaders",
+      "description": "Sets a sampler2D uniform from an image."
+    },
+    {
+      "name": "getShaderFloat",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "shaders",
+      "description": "Gets a float uniform."
+    },
+    {
+      "name": "getShaderInt",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "shaders",
+      "description": "Gets an int uniform."
+    },
+    {
+      "name": "getShaderBool",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "shaders",
+      "description": "Gets a bool uniform."
+    },
+    {
+      "name": "getShaderFloatArray",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        }
+      ],
+      "return": "table",
+      "category": "shaders",
+      "description": "Gets a float array uniform."
+    },
+    {
+      "name": "getShaderIntArray",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        }
+      ],
+      "return": "table",
+      "category": "shaders",
+      "description": "Gets an int array uniform."
+    },
+    {
+      "name": "getShaderBoolArray",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "uniform",
+          "type": "string"
+        }
+      ],
+      "return": "table",
+      "category": "shaders",
+      "description": "Gets a bool array uniform."
+    },
+    {
+      "name": "keyboardJustPressed",
+      "args": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame a keyboard key is pressed."
+    },
+    {
+      "name": "keyboardPressed",
+      "args": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True while a keyboard key is held."
+    },
+    {
+      "name": "keyboardReleased",
+      "args": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame a keyboard key is released."
+    },
+    {
+      "name": "keyJustPressed",
+      "args": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame a note key is pressed."
+    },
+    {
+      "name": "keyPressed",
+      "args": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True while a note key is held."
+    },
+    {
+      "name": "keyReleased",
+      "args": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame a note key is released."
+    },
+    {
+      "name": "gamepadJustPressed",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "button",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame a gamepad button is pressed."
+    },
+    {
+      "name": "gamepadPressed",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "button",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True while a gamepad button is held."
+    },
+    {
+      "name": "gamepadReleased",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "button",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame a gamepad button is released."
+    },
+    {
+      "name": "anyGamepadJustPressed",
+      "args": [
+        {
+          "name": "button",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "Any gamepad button just pressed."
+    },
+    {
+      "name": "anyGamepadPressed",
+      "args": [
+        {
+          "name": "button",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "Any gamepad button held."
+    },
+    {
+      "name": "anyGamepadReleased",
+      "args": [
+        {
+          "name": "button",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "Any gamepad button released."
+    },
+    {
+      "name": "gamepadAnalogX",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "stick",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "input",
+      "description": "Gamepad analog stick X."
+    },
+    {
+      "name": "gamepadAnalogY",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "stick",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "input",
+      "description": "Gamepad analog stick Y."
+    },
+    {
+      "name": "mouseClicked",
+      "args": [
+        {
+          "name": "button",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame the mouse is clicked."
+    },
+    {
+      "name": "mousePressed",
+      "args": [
+        {
+          "name": "button",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True while the mouse is held."
+    },
+    {
+      "name": "mouseReleased",
+      "args": [
+        {
+          "name": "button",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "boolean",
+      "category": "input",
+      "description": "True the frame the mouse is released."
+    },
+    {
+      "name": "getMouseX",
+      "args": [
+        {
+          "name": "camera",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "number",
+      "category": "input",
+      "description": "Mouse X in camera space."
+    },
+    {
+      "name": "getMouseY",
+      "args": [
+        {
+          "name": "camera",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "number",
+      "category": "input",
+      "description": "Mouse Y in camera space."
+    },
+    {
+      "name": "stringStartsWith",
+      "args": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "prefix",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "utils",
+      "description": "True if text starts with prefix."
+    },
+    {
+      "name": "stringEndsWith",
+      "args": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "suffix",
+          "type": "string"
+        }
+      ],
+      "return": "boolean",
+      "category": "utils",
+      "description": "True if text ends with suffix."
+    },
+    {
+      "name": "stringSplit",
+      "args": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "delimiter",
+          "type": "string"
+        }
+      ],
+      "return": "table",
+      "category": "utils",
+      "description": "Splits a string into a table."
+    },
+    {
+      "name": "stringTrim",
+      "args": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "return": "string",
+      "category": "utils",
+      "description": "Trims whitespace from a string."
+    },
+    {
+      "name": "getRandomInt",
+      "args": [
+        {
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "exclude",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "number",
+      "category": "utils",
+      "description": "Random integer in range; exclude is a comma list."
+    },
+    {
+      "name": "getRandomFloat",
+      "args": [
+        {
+          "name": "min",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "exclude",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "number",
+      "category": "utils",
+      "description": "Random float in range."
+    },
+    {
+      "name": "getRandomBool",
+      "args": [
+        {
+          "name": "chance",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "boolean",
+      "category": "utils",
+      "description": "Random boolean with percent chance."
+    },
+    {
+      "name": "getTextFromFile",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreModFolders",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "string",
+      "category": "files",
+      "description": "Reads a mod-relative text file."
+    },
+    {
+      "name": "directoryFileList",
+      "args": [
+        {
+          "name": "folder",
+          "type": "string"
+        }
+      ],
+      "return": "table",
+      "category": "files",
+      "description": "Lists files in a mod folder."
+    },
+    {
+      "name": "checkFileExists",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreModFolders",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "boolean",
+      "category": "files",
+      "description": "True if a mod-relative file exists."
+    },
+    {
+      "name": "saveFile",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "content",
+          "type": "string"
+        },
+        {
+          "name": "ignoreModFolders",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "files",
+      "description": "Saves a mod-relative file."
+    },
+    {
+      "name": "deleteFile",
+      "args": [
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "ignoreModFolders",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "files",
+      "description": "Deletes a mod-relative file."
+    },
+    {
+      "name": "initSaveData",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "folder",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "files",
+      "description": "Initializes save data."
+    },
+    {
+      "name": "setDataFromSave",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "return": "void",
+      "category": "files",
+      "description": "Sets a save value."
+    },
+    {
+      "name": "getDataFromSave",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "defaultValue",
+          "type": "any",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "files",
+      "description": "Gets a save value."
+    },
+    {
+      "name": "flushSaveData",
+      "args": [],
+      "return": "void",
+      "category": "files",
+      "description": "Flushes save data to disk."
+    },
+    {
+      "name": "eraseSaveData",
+      "args": [],
+      "return": "void",
+      "category": "files",
+      "description": "Erases save data."
+    },
+    {
+      "name": "FlxColor",
+      "args": [
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "utils",
+      "description": "Parses a color into an FlxColor value."
+    },
+    {
+      "name": "getColorFromHex",
+      "args": [
+        {
+          "name": "hex",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "utils",
+      "description": "Color value from hex string."
+    },
+    {
+      "name": "getColorFromName",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "utils",
+      "description": "Color value from a color name."
+    },
+    {
+      "name": "getColorFromString",
+      "args": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "return": "number",
+      "category": "utils",
+      "description": "Color value from a string."
+    },
+    {
+      "name": "runHaxeCode",
+      "args": [
+        {
+          "name": "code",
+          "type": "string"
+        },
+        {
+          "name": "varsToBring",
+          "type": "table",
+          "optional": true
+        },
+        {
+          "name": "funcToRun",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "funcArgs",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "hscript",
+      "description": "Runs Haxe code in the shared interpreter."
+    },
+    {
+      "name": "runHaxeFunction",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "return": "any",
+      "category": "hscript",
+      "description": "Calls a function defined via runHaxeCode."
+    },
+    {
+      "name": "objectPlayAnimation",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "anim",
+          "type": "string"
+        },
+        {
+          "name": "forced",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use playAnim.",
+      "deprecated": true,
+      "replacedBy": "playAnim"
+    },
+    {
+      "name": "luaSpritePlayAnimation",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "anim",
+          "type": "string"
+        },
+        {
+          "name": "forced",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use playAnim.",
+      "deprecated": true,
+      "replacedBy": "playAnim"
+    },
+    {
+      "name": "characterPlayAnim",
+      "args": [
+        {
+          "name": "character",
+          "type": "string"
+        },
+        {
+          "name": "anim",
+          "type": "string"
+        },
+        {
+          "name": "forced",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use playAnim with the character.",
+      "deprecated": true,
+      "replacedBy": "playAnim"
+    },
+    {
+      "name": "luaSpriteAddAnimationByPrefix",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "prefix",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use addAnimationByPrefix.",
+      "deprecated": true,
+      "replacedBy": "addAnimationByPrefix"
+    },
+    {
+      "name": "luaSpriteAddAnimationByIndices",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "prefix",
+          "type": "string"
+        },
+        {
+          "name": "indices",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use addAnimationByIndices.",
+      "deprecated": true,
+      "replacedBy": "addAnimationByIndices"
+    },
+    {
+      "name": "addAnimationByIndicesLoop",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "prefix",
+          "type": "string"
+        },
+        {
+          "name": "indices",
+          "type": "string"
+        },
+        {
+          "name": "frameRate",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use addAnimationByIndices with loop=true.",
+      "deprecated": true,
+      "replacedBy": "addAnimationByIndices"
+    },
+    {
+      "name": "luaSpriteMakeGraphic",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "type": "number"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use makeGraphic.",
+      "deprecated": true,
+      "replacedBy": "makeGraphic"
+    },
+    {
+      "name": "scaleLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        },
+        {
+          "name": "updateHitbox",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use scaleObject.",
+      "deprecated": true,
+      "replacedBy": "scaleObject"
+    },
+    {
+      "name": "setLuaSpriteCamera",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "camera",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use setObjectCamera.",
+      "deprecated": true,
+      "replacedBy": "setObjectCamera"
+    },
+    {
+      "name": "setLuaSpriteScrollFactor",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use setScrollFactor.",
+      "deprecated": true,
+      "replacedBy": "setScrollFactor"
+    },
+    {
+      "name": "setPropertyLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use setProperty with the tag path.",
+      "deprecated": true,
+      "replacedBy": "setProperty"
+    },
+    {
+      "name": "getPropertyLuaSprite",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "return": "any",
+      "category": "deprecated",
+      "description": "Deprecated: use getProperty with the tag path.",
+      "deprecated": true,
+      "replacedBy": "getProperty"
+    },
+    {
+      "name": "updateHitboxFromGroup",
+      "args": [
+        {
+          "name": "group",
+          "type": "string"
+        },
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated.",
+      "deprecated": true,
+      "replacedBy": "updateHitbox"
+    },
+    {
+      "name": "musicFadeIn",
+      "args": [
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "fromValue",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "toValue",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use soundFadeIn('music', ...).",
+      "deprecated": true,
+      "replacedBy": "soundFadeIn"
+    },
+    {
+      "name": "musicFadeOut",
+      "args": [
+        {
+          "name": "duration",
+          "type": "number"
+        },
+        {
+          "name": "toValue",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "return": "void",
+      "category": "deprecated",
+      "description": "Deprecated: use soundFadeOut('music', ...).",
+      "deprecated": true,
+      "replacedBy": "soundFadeOut"
+    }
+  ],
+  "callbacks": [
+    {
+      "name": "onCreate",
+      "args": [],
+      "return": "void",
+      "category": "lifecycle",
+      "description": "Script starts loading; some PlayState variables may not exist yet.",
+      "beginner": "Use this to create sprites, set variables, and prepare the scene.",
+      "example": "function onCreate()\n    makeLuaSprite('logo', 'logo', 0, 0)\n    addLuaSprite('logo', true)\nend",
+      "tips": [
+        "This normally runs once.",
+        "Create assets here before trying to animate them."
+      ]
+    },
+    {
+      "name": "onCreatePost",
+      "args": [],
+      "return": "void",
+      "category": "lifecycle",
+      "description": "End of PlayState create; safe to touch stage objects/UI.",
+      "beginner": "Use this when your code needs the game objects to exist first.",
+      "example": "function onCreatePost()\n    setProperty('boyfriend.alpha', 0.5)\nend",
+      "tips": [
+        "Prefer onCreate for your own sprites.",
+        "Use this for changing objects created by the engine."
+      ]
+    },
+    {
+      "name": "onDestroy",
+      "args": [],
+      "return": "void",
+      "category": "lifecycle",
+      "description": "Script is being closed/removed."
+    },
+    {
+      "name": "onUpdate",
+      "args": [
+        {
+          "name": "elapsed",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "frame",
+      "description": "Every frame, before character updates.",
+      "beginner": "Use this for continuous movement or checks. elapsed is the time since the previous frame.",
+      "example": "function onUpdate(elapsed)\n    -- update movement here\nend",
+      "tips": [
+        "Keep per-frame work small.",
+        "Do not start a new timer every frame unless that is intentional."
+      ]
+    },
+    {
+      "name": "onUpdatePost",
+      "args": [
+        {
+          "name": "elapsed",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "frame",
+      "description": "Every frame, after character updates.",
+      "beginner": "Use this when your adjustment should happen after the engine updates characters.",
+      "example": "function onUpdatePost(elapsed)\n    -- apply a final camera or UI adjustment\nend",
+      "tips": [
+        "Use onUpdate when ordering does not matter."
+      ]
+    },
+    {
+      "name": "onStepHit",
+      "args": [],
+      "return": "void",
+      "category": "music",
+      "description": "Every step (16 per section).",
+      "beginner": "Use this for timing changes that need twice the resolution of beat-based logic.",
+      "example": "function onStepHit()\n    if curStep == 64 then\n        cameraShake('game', 0.02, 0.2)\n    end\nend",
+      "tips": [
+        "Check curStep before applying one-time changes."
+      ]
+    },
+    {
+      "name": "onBeatHit",
+      "args": [],
+      "return": "void",
+      "category": "music",
+      "description": "Every beat (4 per section).",
+      "beginner": "Use this to pulse, move, or change something in time with the music.",
+      "example": "function onBeatHit()\n    cameraFlash('FFFFFF', 0.1)\nend",
+      "tips": [
+        "A beat is less frequent than a step."
+      ]
+    },
+    {
+      "name": "onSectionHit",
+      "args": [],
+      "return": "void",
+      "category": "music",
+      "description": "After moving to the next section."
+    },
+    {
+      "name": "onStartCountdown",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Before countdown; return Function_Stop to block it."
+    },
+    {
+      "name": "onCountdownStarted",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Countdown actually started."
+    },
+    {
+      "name": "onCountdownTick",
+      "args": [
+        {
+          "name": "counter",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "0=Three, 1=Two, 2=One, 3=Go, 4=song start."
+    },
+    {
+      "name": "onSongStart",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Inst/vocals start, song position 0."
+    },
+    {
+      "name": "onEndSong",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Song ending; return Function_Stop to delay."
+    },
+    {
+      "name": "onPause",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Pausing; return Function_Stop to block."
+    },
+    {
+      "name": "onResume",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "After unpausing."
+    },
+    {
+      "name": "onSpawnNote",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "noteData",
+          "type": "number"
+        },
+        {
+          "name": "noteType",
+          "type": "string"
+        },
+        {
+          "name": "isSustainNote",
+          "type": "boolean"
+        },
+        {
+          "name": "strumTime",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "A note was created."
+    },
+    {
+      "name": "goodNoteHitPre",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "noteData",
+          "type": "number"
+        },
+        {
+          "name": "noteType",
+          "type": "string"
+        },
+        {
+          "name": "isSustainNote",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "Before player-hit calculations."
+    },
+    {
+      "name": "opponentNoteHitPre",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "noteData",
+          "type": "number"
+        },
+        {
+          "name": "noteType",
+          "type": "string"
+        },
+        {
+          "name": "isSustainNote",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "Before opponent-hit calculations."
+    },
+    {
+      "name": "goodNoteHit",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "noteData",
+          "type": "number"
+        },
+        {
+          "name": "noteType",
+          "type": "string"
+        },
+        {
+          "name": "isSustainNote",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "Player hit a note. noteData: 0 left, 1 down, 2 up, 3 right.",
+      "beginner": "Use this to react to successful player notes or specific note types.",
+      "example": "function goodNoteHit(id, noteData, noteType, isSustainNote)\n    debugPrint(noteType)\nend",
+      "tips": [
+        "noteData identifies the direction.",
+        "isSustainNote is true for held notes."
+      ]
+    },
+    {
+      "name": "opponentNoteHit",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "noteData",
+          "type": "number"
+        },
+        {
+          "name": "noteType",
+          "type": "string"
+        },
+        {
+          "name": "isSustainNote",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "Opponent hit a note.",
+      "beginner": "Use this for effects triggered by opponent notes.",
+      "example": "function opponentNoteHit(id, noteData, noteType, isSustainNote)\n    -- opponent reaction\nend",
+      "tips": [
+        "This is separate from goodNoteHit."
+      ]
+    },
+    {
+      "name": "noteMiss",
+      "args": [
+        {
+          "name": "id",
+          "type": "number"
+        },
+        {
+          "name": "direction",
+          "type": "number"
+        },
+        {
+          "name": "noteType",
+          "type": "string"
+        },
+        {
+          "name": "isSustainNote",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "A note went offscreen unhit."
+    },
+    {
+      "name": "noteMissPress",
+      "args": [
+        {
+          "name": "direction",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "Pressed with no note to hit (ghost miss)."
+    },
+    {
+      "name": "onGhostTap",
+      "args": [
+        {
+          "name": "key",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "notes",
+      "description": "Pressed with no note while ghost tapping is on."
+    },
+    {
+      "name": "onKeyPressPre",
+      "args": [
+        {
+          "name": "key",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "input",
+      "description": "Before note-key press calculations."
+    },
+    {
+      "name": "onKeyReleasePre",
+      "args": [
+        {
+          "name": "key",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "input",
+      "description": "Before note-key release calculations."
+    },
+    {
+      "name": "onKeyPress",
+      "args": [
+        {
+          "name": "key",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "input",
+      "description": "After note-key press calculations. Key: 0 left, 1 down, 2 up, 3 right."
+    },
+    {
+      "name": "onKeyRelease",
+      "args": [
+        {
+          "name": "key",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "input",
+      "description": "After note-key release calculations."
+    },
+    {
+      "name": "onEventPushed",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value1",
+          "type": "string"
+        },
+        {
+          "name": "value2",
+          "type": "string"
+        },
+        {
+          "name": "strumTime",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "events",
+      "description": "Every chart event while loading; precache assets here."
+    },
+    {
+      "name": "onEvent",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value1",
+          "type": "string"
+        },
+        {
+          "name": "value2",
+          "type": "string"
+        },
+        {
+          "name": "strumTime",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "events",
+      "description": "A chart event triggered (after the built-in handler).",
+      "beginner": "Use this to react to chart events. value1 and value2 contain the event's custom values.",
+      "example": "function onEvent(eventName, value1, value2, strumTime)\n    debugPrint(eventName)\nend",
+      "tips": [
+        "Compare eventName before using the values."
+      ]
+    },
+    {
+      "name": "eventEarlyTrigger",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value1",
+          "type": "string"
+        },
+        {
+          "name": "value2",
+          "type": "string"
+        },
+        {
+          "name": "strumTime",
+          "type": "number"
+        }
+      ],
+      "return": "number",
+      "category": "events",
+      "description": "Return ms to fire the event earlier."
+    },
+    {
+      "name": "onMoveCamera",
+      "args": [
+        {
+          "name": "focus",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "camera",
+      "description": "Camera focus changed: 'boyfriend', 'dad' or 'gf'."
+    },
+    {
+      "name": "preUpdateScore",
+      "args": [
+        {
+          "name": "miss",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "Before score text update; Function_Stop suppresses it."
+    },
+    {
+      "name": "onUpdateScore",
+      "args": [
+        {
+          "name": "miss",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "score",
+      "description": "After score text update."
+    },
+    {
+      "name": "onRecalculateRating",
+      "args": [],
+      "return": "void",
+      "category": "score",
+      "description": "Before rating calc; Function_Stop to do your own."
+    },
+    {
+      "name": "onGameOver",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Every frame while health <= 0; Function_Stop prevents game over."
+    },
+    {
+      "name": "onGameOverStart",
+      "args": [],
+      "return": "void",
+      "category": "flow",
+      "description": "Game over screen entered."
+    },
+    {
+      "name": "onGameOverConfirm",
+      "args": [
+        {
+          "name": "retry",
+          "type": "boolean"
+        }
+      ],
+      "return": "void",
+      "category": "flow",
+      "description": "Enter/Esc on game over; retry=false on Esc."
+    },
+    {
+      "name": "onNextDialogue",
+      "args": [
+        {
+          "name": "line",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "dialogue",
+      "description": "Next dialogue line started (0-based, line 0 skipped)."
+    },
+    {
+      "name": "onSkipDialogue",
+      "args": [
+        {
+          "name": "line",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "dialogue",
+      "description": "A still-typing dialogue line was skipped."
+    },
+    {
+      "name": "onCustomSubstateCreate",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "substate",
+      "description": "Custom substate created."
+    },
+    {
+      "name": "onCustomSubstateCreatePost",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "substate",
+      "description": "Custom substate create finished."
+    },
+    {
+      "name": "onCustomSubstateUpdate",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "elapsed",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "substate",
+      "description": "Custom substate update."
+    },
+    {
+      "name": "onCustomSubstateUpdatePost",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "elapsed",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "substate",
+      "description": "Custom substate post-update."
+    },
+    {
+      "name": "onCustomSubstateDestroy",
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "substate",
+      "description": "Custom substate destroyed."
+    },
+    {
+      "name": "onTweenCompleted",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "vars",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "async",
+      "description": "A tagged tween finished; vars is the tweened object's tag."
+    },
+    {
+      "name": "onTimerCompleted",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "name": "loops",
+          "type": "number"
+        },
+        {
+          "name": "loopsLeft",
+          "type": "number"
+        }
+      ],
+      "return": "void",
+      "category": "async",
+      "description": "A runTimer loop finished."
+    },
+    {
+      "name": "onSoundFinished",
+      "args": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "return": "void",
+      "category": "async",
+      "description": "A tagged playSound finished."
+    }
+  ],
+  "globals": [
+    {
+      "name": "Function_Continue",
+      "type": "string"
+    },
+    {
+      "name": "Function_Stop",
+      "type": "string"
+    },
+    {
+      "name": "Function_StopLua",
+      "type": "string"
+    },
+    {
+      "name": "Function_StopHScript",
+      "type": "string"
+    },
+    {
+      "name": "Function_StopAll",
+      "type": "string"
+    },
+    {
+      "name": "version",
+      "type": "string"
+    },
+    {
+      "name": "buildTarget",
+      "type": "string"
+    },
+    {
+      "name": "scriptName",
+      "type": "string"
+    },
+    {
+      "name": "modFolder",
+      "type": "string"
+    },
+    {
+      "name": "currentModDirectory",
+      "type": "string"
+    },
+    {
+      "name": "luaDebugMode",
+      "type": "boolean"
+    },
+    {
+      "name": "luaDeprecatedWarnings",
+      "type": "boolean"
+    },
+    {
+      "name": "shadersEnabled",
+      "type": "boolean"
+    },
+    {
+      "name": "framerate",
+      "type": "number"
+    },
+    {
+      "name": "songName",
+      "type": "string"
+    },
+    {
+      "name": "songPath",
+      "type": "string"
+    },
+    {
+      "name": "loadedSongName",
+      "type": "string"
+    },
+    {
+      "name": "loadedSongPath",
+      "type": "string"
+    },
+    {
+      "name": "chartPath",
+      "type": "string"
+    },
+    {
+      "name": "curStage",
+      "type": "string"
+    },
+    {
+      "name": "bpm",
+      "type": "number"
+    },
+    {
+      "name": "curBpm",
+      "type": "number"
+    },
+    {
+      "name": "crochet",
+      "type": "number"
+    },
+    {
+      "name": "stepCrochet",
+      "type": "number"
+    },
+    {
+      "name": "scrollSpeed",
+      "type": "number"
+    },
+    {
+      "name": "songLength",
+      "type": "number"
+    },
+    {
+      "name": "hasVocals",
+      "type": "boolean"
+    },
+    {
+      "name": "difficulty",
+      "type": "number"
+    },
+    {
+      "name": "difficultyName",
+      "type": "string"
+    },
+    {
+      "name": "difficultyPath",
+      "type": "string"
+    },
+    {
+      "name": "isStoryMode",
+      "type": "boolean"
+    },
+    {
+      "name": "week",
+      "type": "number"
+    },
+    {
+      "name": "weekRaw",
+      "type": "number"
+    },
+    {
+      "name": "seenCutscene",
+      "type": "boolean"
+    },
+    {
+      "name": "startedCountdown",
+      "type": "boolean"
+    },
+    {
+      "name": "curStep",
+      "type": "number"
+    },
+    {
+      "name": "curBeat",
+      "type": "number"
+    },
+    {
+      "name": "curDecStep",
+      "type": "number"
+    },
+    {
+      "name": "curDecBeat",
+      "type": "number"
+    },
+    {
+      "name": "curSection",
+      "type": "number"
+    },
+    {
+      "name": "mustHitSection",
+      "type": "boolean"
+    },
+    {
+      "name": "gfSection",
+      "type": "boolean"
+    },
+    {
+      "name": "score",
+      "type": "number"
+    },
+    {
+      "name": "misses",
+      "type": "number"
+    },
+    {
+      "name": "hits",
+      "type": "number"
+    },
+    {
+      "name": "combo",
+      "type": "number"
+    },
+    {
+      "name": "rating",
+      "type": "number"
+    },
+    {
+      "name": "ratingName",
+      "type": "string"
+    },
+    {
+      "name": "ratingFC",
+      "type": "string"
+    },
+    {
+      "name": "totalNotesHit",
+      "type": "number"
+    },
+    {
+      "name": "totalPlayed",
+      "type": "number"
+    },
+    {
+      "name": "deaths",
+      "type": "number"
+    },
+    {
+      "name": "playbackRate",
+      "type": "number"
+    },
+    {
+      "name": "dadName",
+      "type": "string"
+    },
+    {
+      "name": "boyfriendName",
+      "type": "string"
+    },
+    {
+      "name": "gfName",
+      "type": "string"
+    },
+    {
+      "name": "defaultOpponentX",
+      "type": "number"
+    },
+    {
+      "name": "defaultOpponentY",
+      "type": "number"
+    },
+    {
+      "name": "defaultBoyfriendX",
+      "type": "number"
+    },
+    {
+      "name": "defaultBoyfriendY",
+      "type": "number"
+    },
+    {
+      "name": "defaultGirlfriendX",
+      "type": "number"
+    },
+    {
+      "name": "defaultGirlfriendY",
+      "type": "number"
+    },
+    {
+      "name": "defaultOpponentStrumX",
+      "type": "number"
+    },
+    {
+      "name": "defaultOpponentStrumY",
+      "type": "number"
+    },
+    {
+      "name": "defaultPlayerStrumX",
+      "type": "number"
+    },
+    {
+      "name": "defaultPlayerStrumY",
+      "type": "number"
+    },
+    {
+      "name": "downscroll",
+      "type": "boolean"
+    },
+    {
+      "name": "middlescroll",
+      "type": "boolean"
+    },
+    {
+      "name": "ghostTapping",
+      "type": "boolean"
+    },
+    {
+      "name": "flashingLights",
+      "type": "boolean"
+    },
+    {
+      "name": "lowQuality",
+      "type": "boolean"
+    },
+    {
+      "name": "practice",
+      "type": "boolean"
+    },
+    {
+      "name": "botPlay",
+      "type": "boolean"
+    },
+    {
+      "name": "hideHud",
+      "type": "boolean"
+    },
+    {
+      "name": "healthBarAlpha",
+      "type": "number"
+    },
+    {
+      "name": "splashAlpha",
+      "type": "number"
+    },
+    {
+      "name": "noteSkin",
+      "type": "string"
+    },
+    {
+      "name": "noteSkinPostfix",
+      "type": "string"
+    },
+    {
+      "name": "splashSkin",
+      "type": "string"
+    },
+    {
+      "name": "splashSkinPostfix",
+      "type": "string"
+    },
+    {
+      "name": "healthGainMult",
+      "type": "number"
+    },
+    {
+      "name": "healthLossMult",
+      "type": "number"
+    },
+    {
+      "name": "instakillOnMiss",
+      "type": "boolean"
+    },
+    {
+      "name": "guitarHeroSustains",
+      "type": "boolean"
+    },
+    {
+      "name": "cameraZoomOnBeat",
+      "type": "boolean"
+    },
+    {
+      "name": "noteOffset",
+      "type": "number"
+    },
+    {
+      "name": "timeBarType",
+      "type": "string"
+    },
+    {
+      "name": "scoreZoom",
+      "type": "boolean"
+    },
+    {
+      "name": "noResetButton",
+      "type": "boolean"
+    },
+    {
+      "name": "inGameOver",
+      "type": "boolean"
+    },
+    {
+      "name": "screenWidth",
+      "type": "number"
+    },
+    {
+      "name": "screenHeight",
+      "type": "number"
+    },
+    {
+      "name": "defaultCamZoom",
+      "type": "number"
+    },
+    {
+      "name": "camZooming",
+      "type": "boolean"
+    },
+    {
+      "name": "health",
+      "type": "number"
+    }
   ]
 }

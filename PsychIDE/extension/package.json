@@ -240,9 +240,9 @@
   },
   "devDependencies": {
     "@types/vscode": "^1.75.0",
-    "@types/node": "latest",
-    "typescript": "latest",
-    "@vscode/vsce": "latest"
+    "@types/node": "26.2.0",
+    "typescript": "7.0.2",
+    "@vscode/vsce": "3.9.2"
   },
   "dependencies": {
     "vscode-languageclient": "^8.1.0"
